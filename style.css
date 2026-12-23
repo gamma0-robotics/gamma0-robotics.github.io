@@ -31,6 +31,7 @@ img,canvas,video{display:block}
   border-bottom:1px solid transparent;transition:background .42s,border-color .42s,height .42s,backdrop-filter .42s;
 }
 #header.solid,#header.open{height:70px;background:#0b0816df;backdrop-filter:blur(22px) saturate(140%);border-color:#ffffff19}
+#header .brands{position:relative;right:clamp(4px,2vw - 4px,16px)}
 /* The compact layout uses the original V51 lockup. */
 .brands{font-size:34px;gap:.535em;flex:none;line-height:1}
 .brand-gamma{
