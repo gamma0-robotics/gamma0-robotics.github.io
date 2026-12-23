@@ -1,5 +1,6 @@
 @font-face{font-family:Instrument;src:url('assets/fonts/instrument-sans.woff2') format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:DM;src:url('assets/fonts/dm-sans.woff2') format('woff2');font-weight:100 1000;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('assets/fonts/space-grotesk-gamma.woff2') format('woff2');font-weight:500;font-display:swap}
 :root{
   --night:#0b0812; --violet:#b69bff; --iris:#7543cd; --paper:#f8f7fc; --ink:#1c162c;
   --edge:clamp(24px,4.15vw,96px); --head:82px;
@@ -30,13 +31,15 @@ img,canvas,video{display:block}
   border-bottom:1px solid transparent;transition:background .42s,border-color .42s,height .42s,backdrop-filter .42s;
 }
 #header.solid,#header.open{height:70px;background:#0b0816df;backdrop-filter:blur(22px) saturate(140%);border-color:#ffffff19}
-/* Match the V51 opening pair. Dimensions are relative to the Gamma wordmark height. */
+/* The compact layout uses the original V51 lockup. */
 .brands{font-size:34px;gap:.535em;flex:none;line-height:1}
 .brand-gamma{
   width:2.89em;height:1em;background:#d5a3ff;
   -webkit-mask:url('assets/brand/gamma-white.png') left center/auto 100% no-repeat;
   mask:url('assets/brand/gamma-white.png') left center/auto 100% no-repeat;
 }
+.brand-institute{display:flex;align-items:center}
+.brand-gamma>span,.teleai-name{display:none}
 .brand-divider{width:1px;height:.9em;background:rgb(221 229 255 / 36%)}
 .brand-teleai{
   --seal:url('assets/brand/teleai-en.webp');
@@ -50,6 +53,36 @@ img,canvas,video{display:block}
   content:'';display:block;width:100%;height:100%;background:var(--seal) center/contain no-repeat;
   -webkit-mask:radial-gradient(circle closest-side,#000 71.6%,transparent 76.15%);
   mask:radial-gradient(circle closest-side,#000 71.6%,transparent 76.15%);
+}
+/* Keep both names legible on standard-density desktops. Use the supplied
+   Gamma symbol with live type, and keep the bilingual seal intact. */
+@media(min-width:781px){
+  #header{
+    display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);
+    column-gap:clamp(16px,8vw - 46px,54px);
+  }
+  #header nav{position:static;transform:none}
+  #header .brands{justify-self:start}
+  .header-actions{justify-self:end}
+  .brands{font-size:42px;gap:16px}
+  .brands .brand-gamma{
+    display:flex;align-items:center;width:auto;
+    background:url('assets/brand/gamma.svg?v=1.5.0') left center/auto 100% no-repeat;
+    -webkit-mask:none;mask:none;padding-left:.86em;color:#d5a3ff;
+  }
+  .brand-gamma>span{display:block;font:500 .62em/1 'Space Grotesk',var(--font);letter-spacing:-.06em}
+  .brand-gamma small{display:block;font-size:.52em;line-height:1.12;letter-spacing:.27em;padding-left:.1em}
+  .brand-divider{height:.86em}
+  .brand-institute{gap:.2em}
+  .brand-teleai{width:60px;height:60px}
+  .teleai-name{display:block;font:680 .61em/1 var(--font);letter-spacing:-.04em;color:#a3d7ff}
+  .teleai-name small{display:block;font-size:.47em;line-height:1.3;font-weight:520;letter-spacing:0}
+  .teleai-name small:lang(zh-CN){font-size:max(.47em,11px);margin-top:1px}
+}
+@media(min-width:781px) and (max-width:1160px){
+  #header nav{gap:clamp(14px,2vw,23px)}
+  .brands{font-size:38px;gap:12px}
+  .brand-teleai{width:54px;height:54px}
 }
 nav{gap:clamp(21px,2.7vw,56px);position:absolute;left:50%;transform:translateX(-50%);font-size:14px;font-weight:490}
 nav a{color:#ece8f7c7;min-height:44px;position:relative;transition:color .26s}
@@ -160,8 +193,9 @@ nav a[aria-current]:after{transform:scaleX(1)}
 }
 @media(max-width:980px){
   :root{--head:72px;--edge:4vw}
-  .brands{font-size:28px}
-  nav{gap:18px;left:54%;font-size:13px}
+  .brands{font-size:35px;gap:10px}
+  .teleai-name small{font-size:11px}
+  nav{font-size:13px}
 }
 @media(max-width:780px){
   :root{--edge:5vw;--head:66px}
@@ -169,6 +203,7 @@ nav a[aria-current]:after{transform:scaleX(1)}
   #menu-toggle{display:flex}
   #language{font-size:13px;gap:6px}
   .header-actions{gap:16px}
+  .brands{font-size:28px;gap:.535em}
   .brand-divider{height:21px}
   nav{display:none;position:fixed;inset:var(--head) 0 auto;padding:14px var(--edge) 26px;transform:none;
     background:#100b1afc;box-shadow:0 24px 48px #08031355;font-size:17px}
@@ -453,7 +488,7 @@ footer .wrap{border-top:1px solid #ffffff26;display:flex;align-items:center;just
 .leaderboard :is(th,td){padding:0 clamp(6px,.65vw,10px);text-align:center}
 .leaderboard thead th{background:#eeeaf6;color:#564b6b;font-weight:550;font-size:.93em}
 .leaderboard thead th[scope=colgroup]{height:41px;border-bottom:1px solid #ddd5ea}
-.leaderboard thead :is(th[scope=colgroup],th[rowspan]:nth-child(2)),.leaderboard .begin{border-left:1px solid #d5cce454}
+.leaderboard thead :is(th[scope=colgroup],th[rowspan]:not(:first-child)),.leaderboard .begin{border-left:1px solid #d5cce454}
 .leaderboard thead th[scope=col]{padding-inline:0}
 .leaderboard thead button{display:block;position:relative;min-width:100%;padding:12px 15px;white-space:inherit;font-weight:530}
 .leaderboard thead button:hover,.leaderboard thead th[aria-sort]{color:#622aa4;background:#e6def5}
@@ -473,7 +508,12 @@ footer .wrap{border-top:1px solid #ffffff26;display:flex;align-items:center;just
 .leaderboard .ours th{box-shadow:inset 3px 0 #8351d1;font-weight:670}
 .leaderboard .ours td.sorted{background:#e0d2fc}
 .leaderboard tbody .ours:hover :is(th,td){background:#dfd1f9}
-.shifted .leaderboard tr>th:first-child:not(.begin):after{content:'';position:absolute;inset:0 -8px 0 auto;width:8px;background:linear-gradient(90deg,#2c105114,transparent)}
+.leaderboard .checkpoint{position:sticky;left:var(--method-width);z-index:1}
+.leaderboard td.checkpoint{font-size:.92em;font-weight:500;color:#514863}
+#humanoidarena td{padding-inline:clamp(5px,.46vw,7px)}
+#humanoidarena th.checkpoint{padding-inline:8px}
+#humanoidarena tbody th,#humanoidarena thead th:first-child[rowspan]{padding-right:10px}
+.shifted .leaderboard :is(tr>th:first-child:not(.begin):not(:has(+.checkpoint)),.checkpoint):after{content:'';position:absolute;inset:0 -8px 0 auto;width:8px;background:linear-gradient(90deg,#2c105114,transparent)}
 .best{font-weight:790;color:#1a1130}
 .ours .best{color:#4d168f}
 .second{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
@@ -496,6 +536,9 @@ footer .wrap{border-top:1px solid #ffffff26;display:flex;align-items:center;just
   .table-metric{font-size:15px;text-wrap:balance}
   .scroll-table{gap:5px}
   .leaderboard tr>th[rowspan]:first-child,.leaderboard tbody th{padding-left:8px;padding-right:12px;font-size:12px}
+  #humanoidarena th.checkpoint{padding-inline:5px}
+  #humanoidarena tbody th,#humanoidarena thead th:first-child[rowspan]{padding-right:6px}
+  #humanoidarena thead button{padding-inline:10px}
   .leaderboard thead th[scope=colgroup]{height:36px}
   .leaderboard thead th[rowspan] button{min-height:74px}
   .leaderboard th .rank{width:1.83em}

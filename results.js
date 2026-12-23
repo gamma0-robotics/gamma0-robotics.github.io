@@ -3,26 +3,29 @@
   const L=locale
   // Repeat the film's custom glyph in dark ink. Keep the title text selectable.
   const gammaMark='<svg class="result-gamma" aria-hidden="true" viewBox="-9 -7 275 316"><use href="#gamma" fill="currentColor" stroke="currentColor" stroke-width="9"/></svg><span class="sr">γ₀</span>'
-  function definition(dataset){
+  // Checkpoint type describes an evaluation row, not a score to sort or rank.
+  const multiTask=new Set(['γ0 (multi-task)','Kimodo-Policy','HuGe-GR00T','HuGe-Pi','HuGe-OFT'])
+  function definition(dataset,row){
     const mean=L('Avg.','平均'), success=L('Success','成功次数'), progress=L('Prog. %','进度 %')
     const split=[L('Atomic','原子'),L('Comp.','组合'),mean]
     const tasks=[success,progress]
     const overall=L('Overall','总体')
     if(dataset===0)return {
       heading:L('γ₀ on 234 equally weighted tasks','γ₀ 在 234 项任务中的平均成功率'),
-      intro:L('Success reached 78.8% on seen tasks, 20.1% on unseen tasks and 6.4% in unseen scenes.','在已见任务、未见任务和未见场景中，γ₀ 的成功率分别为 78.8%、20.1% 和 6.4%。'),
+      intro:L(`Success reached ${row[3]}% on seen tasks, ${row[6]}% on unseen tasks and ${row[9]}% in unseen scenes.`,`在已见任务、未见任务和未见场景中，γ₀ 的成功率分别为 ${row[3]}%、${row[6]}% 和 ${row[9]}%。`),
       note:L('LocoManiLab with SONIC, without domain randomization. Each group separates atomic and compositional tasks. Each seen task had 20 trials and each held-out task had 10.','LocoManiLab 使用 SONIC，关闭域随机化。各组分别统计原子任务和组合任务。每个已见任务测试 20 次，其余任务各测试 10 次。'),
       groups:[[overall,10],[L('Seen tasks','已见任务'),1,split],[L('Unseen tasks','未见任务'),4,split],[L('Unseen scenes','未见场景'),7,split]]
     }
     if(dataset===1)return {
       heading:L('γ₀ completed 357 of 420 trials in the single-task setting','γ₀ 在 420 次单任务测试中成功完成 357 次'),
-      intro:L('We selected a configuration for each task using the evaluation seeds, which may inflate the single-task score. With one policy for all seven tasks, γ₀ achieved 74.76% (314/420).','单任务评测为每项任务分别选择配置。使用评测种子筛选配置可能高估单任务成绩。七项任务共用同一策略时，γ₀ 的成功率为 74.76%（314/420）。'),
-      note:L('HumanoidArena with SONIC. All seven tasks carry equal weight. Values show mean ± standard deviation across seeds where reported. The single-task result uses the best first run per task from 81 task–configuration pairs. The multi-task result uses one checkpoint with fixed inference settings.','HumanoidArena 使用 SONIC，七项任务等权重。原表提供标准差时，以均值 ± 跨种子标准差展示。单任务结果从 81 个任务与配置组合中按任务选取首次运行成绩最佳的配置。多任务结果使用同一模型和固定的推理设置。'),
+      intro:L(`Success rates were ${row[4]}% for human–object interaction and ${row[9]}% for human–scene interaction.`,`单任务设置下，γ₀ 在人与物体交互和人与场景交互上的成功率分别为 ${row[4]}% 和 ${row[9]}%。`),
+      note:L('HumanoidArena with SONIC. All seven tasks carry equal weight. Values show mean ± standard deviation across seeds where reported. For the single-task result, we selected the best first run per task from 81 task–configuration pairs. Selection on the evaluation seeds may inflate this score. The multi-task result uses one checkpoint with fixed inference settings.','HumanoidArena 使用 SONIC，七项任务等权重。原表提供标准差时，以均值 ± 跨种子标准差展示。单任务结果从 81 个任务与配置组合中按任务选取首次运行成绩最佳的配置。使用评测种子筛选配置可能高估该成绩。多任务结果使用同一个模型检查点和固定的推理设置。'),
       groups:[[overall,10],[L('Human–object interaction (HOI)','人与物体交互（HOI）'),1,['Football','DoubleDesk','P&PBox',mean]],[L('Human–scene interaction (HSI)','人与场景交互（HSI）'),5,['OpenDoor','SitSofa','Boxing','VisNavi',mean]]]
     }
+    const [completed,total]=row[9].split('/')
     return {
-      heading:L('γ₀ completed 30 of 40 trials without assistance','γ₀ 在 40 次真机测试中独立完成 30 次'),
-      intro:L('Across all four household tasks, γ₀ completed 89.6% of the reference steps on average, including trials that ended in failure.','在四项家庭任务中，计入未成功的尝试后，γ₀ 平均完成了 89.6% 的参考步骤。'),
+      heading:L(`γ₀ completed ${completed} of ${total} trials without assistance`,`γ₀ 在 ${total} 次真机测试中独立完成 ${completed} 次`),
+      intro:L(`Across four household tasks, γ₀ succeeded in ${row[10]}% of trials. Mean progress was ${row[11]}% of the reference steps, including trials that ended in failure.`,`在四项家庭任务中，γ₀ 的成功率为 ${row[10]}%。计入未成功的尝试后，平均完成进度为参考步骤的 ${row[11]}%。`),
       note:L('Real Robot. Five policies ran ten trials each on four tasks, for 200 trials in total. Success counts completed trials. SR is the success rate. Progress measures the share of reference steps completed.','真机实验。五个策略各执行四项任务，每项任务测试十次，共 200 次。成功次数统计独立完成任务的次数，进度为已完成的参考步骤占比。'),
       groups:[[overall,9,[success,L('SR %','成功率 %'),progress]],[L('Make the bed','整理床铺'),1,tasks],[L('Put away the cup','收纳水杯'),3,tasks],[L('Fetch a drink','取饮料'),5,tasks],[L('Move the pillow','搬抱枕'),7,tasks]]
     }
@@ -30,12 +33,16 @@
 
   function method(name){
     return name.replace('γ0','γ₀').replace('Ψ0','Ψ₀').replace('λ0','λ₀')
-      .replace('(Ours)',L('(Ours)','（本文）')).replace('(multi-task)',L('(multi-task)','（多任务）')).replace('(single-task)',L('(single-task)','（单任务）'))
+      .replace('(Ours)',L('(Ours)','（本文）')).replace(/ \((?:single|multi)-task\)$/,'')
   }
   function mount(root){
     const dataset=Number(root.dataset.paperTable)-1
     const label=$('h3',root)
     const rows=resultRows[dataset]
+    const isArena=dataset===1
+    const headline=isArena
+      ? rows.find(([name])=>name==='γ0 (single-task)')
+      : rows.find(([name])=>name.startsWith('γ'))
     root.append($('#benchmark-template').content.cloneNode(true))
     const table=$('.leaderboard',root)
     const viewport=$('.table-scroll',root)
@@ -72,6 +79,14 @@
       label.rowSpan=2
       label.innerHTML='<span class="rank">#</span>'+L('Method','方法')
       top.append(label)
+      if(isArena){
+        const checkpoint=document.createElement('th')
+        checkpoint.scope='col'
+        checkpoint.className='checkpoint'
+        checkpoint.rowSpan=2
+        checkpoint.textContent=L('Checkpoint','检查点')
+        top.append(checkpoint)
+      }
       for(const [title,start,metrics] of groups){
         if(!metrics){
           top.append(metricHead(title,start))
@@ -121,6 +136,11 @@
         name.textContent=method(row[0])
         th.append(rank,name)
         tr.append(th)
+        if(isArena){
+          const checkpoint=tr.insertCell()
+          checkpoint.className='checkpoint'
+          checkpoint.textContent=multiTask.has(row[0])?L('Multi-Task','多任务'):L('Single Task','单任务')
+        }
         for(const [index,begin] of positions){
           const cell=tr.insertCell()
           cell.dataset.metric=index
@@ -149,22 +169,30 @@
       viewport.classList.toggle('shifted',!previous.disabled)
     }
     function move(direction){
-      const pinned=table.tHead.rows[0].cells[0].offsetWidth
-      viewport.scrollBy({left:direction*Math.max(100,viewport.clientWidth-pinned-28),behavior:reducedMotion.matches?'instant':'smooth'})
+      const cells=table.tBodies[0].querySelectorAll('tr:first-child [data-metric]')
+      const start=cells[0].offsetLeft
+      const width=viewport.clientWidth-start
+      // Step to a column boundary so a narrow screen can show each score in full.
+      const edges=Array.from(cells,cell=>cell.offsetLeft-start)
+      const limit=viewport.scrollLeft+direction*width
+      const target=direction>0
+        ? edges.filter(x=>x<=limit+1).at(-1)
+        : edges.find(x=>x>=limit-1)
+      viewport.scrollTo({left:target,behavior:reducedMotion.matches?'instant':'smooth'})
     }
     previous.onclick=()=>move(-1)
     next.onclick=()=>move(1)
     viewport.addEventListener('scroll',scrollState,{passive:true})
-    const resize=new ResizeObserver(scrollState)
+    const resize=new ResizeObserver(()=>{
+      if(isArena)table.style.setProperty('--method-width',table.tHead.rows[0].cells[0].offsetWidth+'px')
+      scrollState()
+    })
     resize.observe(viewport)
     resize.observe(table)
     function show(){
-      data=definition(dataset)
+      data=definition(dataset,headline)
       const title=data.heading.replace('γ₀',gammaMark)
-      const headline=dataset===1
-        ? rows.find(([name])=>name==='γ0 (single-task)')
-        : rows.find(([name])=>name.startsWith('γ'))
-      const percentage=dataset===1?Number(headline[10]):headline[10]
+      const percentage=isArena?Number(headline[10]):headline[10]
       $('.result-summary',root).innerHTML='<strong>'+percentage+'<span>%</span></strong><div><h4>'+title+'</h4><p>'+data.intro+'</p></div>'
       metric.textContent=dataset===2?L('Success and progress','成功率与进度'):L('Success rate (%)','成功率（%）')
       $('.evaluation',root).textContent=data.note
