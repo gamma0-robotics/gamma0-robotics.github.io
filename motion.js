@@ -71,7 +71,7 @@
       delay=Math.min(135,delay+45)
     }
   },{rootMargin:'0px 0px 28px 0px'})
-  const sections='.abstract-side,.abstract p,.method .eyebrow,#method-title,#figure-trigger,.figure-info,.figure-notes,.results-head,#summary,#experiments-title,#trials figure'
+  const sections='.abstract-side,.abstract p,.method .eyebrow,#method-title,#figure-trigger,.figure-info,.figure-notes,.results-head,.result-summary,#experiments-title,#trials figure'
   document.querySelectorAll(sections).forEach(el=>entering.observe(el))
   new MutationObserver(changes=>{
     for(const {addedNodes,removedNodes} of changes){
@@ -79,35 +79,36 @@
       for(const node of addedNodes)if(node.nodeType===1)entering.observe(node)
     }
   }).observe(find('#trials'),{childList:true})
-  new MutationObserver(()=>lift(find('#summary strong'))).observe(find('#summary'),{childList:true})
 
-  // Match each score to its metric and group even when the method column is pinned.
-  const board=find('#leaderboard')
-  function guideColumn(){
-    const cell=board.querySelector('td[data-metric]:hover')
-    const button=board.querySelector('button[data-col]:focus-visible') || (cell
-      ? board.querySelector('button[data-col="'+cell.dataset.metric+'"]')
-      : board.querySelector('button[data-col]:hover'))
-    board.querySelectorAll('.guide').forEach(el=>el.classList.remove('guide'))
-    if(!button)return
-    const head=button.closest('th')
-    head.classList.add('guide')
-    if(head.rowSpan===1){
-      let index=head.cellIndex
-      for(const group of board.querySelectorAll('th[scope=colgroup]')){
-        if(index<group.colSpan){group.classList.add('guide');break}
-        index-=group.colSpan
+  // Each table has an independent hover and keyboard guide.
+  function bindGuide(board){
+    function guideColumn(){
+      const cell=board.querySelector('td[data-metric]:hover')
+      const button=board.querySelector('button[data-col]:focus-visible') || (cell
+        ? board.querySelector('button[data-col="'+cell.dataset.metric+'"]')
+        : board.querySelector('button[data-col]:hover'))
+      board.querySelectorAll('.guide').forEach(el=>el.classList.remove('guide'))
+      if(!button)return
+      const head=button.closest('th')
+      head.classList.add('guide')
+      if(head.rowSpan===1){
+        let index=head.cellIndex
+        for(const group of board.querySelectorAll('th[scope=colgroup]')){
+          if(index<group.colSpan){group.classList.add('guide');break}
+          index-=group.colSpan
+        }
       }
+      board.querySelectorAll('td[data-metric="'+button.dataset.col+'"]').forEach(el=>el.classList.add('guide'))
     }
-    board.querySelectorAll('td[data-metric="'+button.dataset.col+'"]').forEach(el=>el.classList.add('guide'))
+    let redraw=0
+    function requestGuide(){
+      if(!redraw)redraw=requestAnimationFrame(()=>{redraw=0;guideColumn()})
+    }
+    board.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')requestGuide()})
+    for(const name of ['pointerleave','focusin','focusout'])board.addEventListener(name,requestGuide)
+    new MutationObserver(requestGuide).observe(board.tBodies[0],{childList:true})
   }
-  let redraw=0
-  function requestGuide(){
-    if(!redraw)redraw=requestAnimationFrame(()=>{redraw=0;guideColumn()})
-  }
-  board.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')requestGuide()})
-  for(const name of ['pointerleave','focusin','focusout'])board.addEventListener(name,requestGuide)
-  new MutationObserver(requestGuide).observe(board.tBodies[0],{childList:true})
+  document.querySelectorAll('.leaderboard').forEach(bindGuide)
 
   // Use the title's exact outline. Draw the curved field once at each size,
   // then gather the points on a separate, transparent layer.

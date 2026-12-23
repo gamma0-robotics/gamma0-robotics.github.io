@@ -1,14 +1,9 @@
-// Keep the metric indices in paper order. Bring overall performance next to
-// the policy name so that both remain visible on a narrow screen.
+// The order on the page is independent of the table numbers in the paper.
 ;(() => {
   const L=locale
-  const labels=['LocoManiLab','HumanoidArena Base','Unitree G1']
-  const sets=$$('[data-set]')
-  const table=$('#leaderboard')
-  const viewport=$('.table-scroll')
-  const previous=$('#prev-columns'), next=$('#next-columns')
-  let dataset=0, sortColumn=10, descending=true
-  function definition(){
+  // Repeat the film's custom glyph in dark ink. Keep the title text selectable.
+  const gammaMark='<svg class="result-gamma" aria-hidden="true" viewBox="-9 -7 275 316"><use href="#gamma" fill="currentColor" stroke="currentColor" stroke-width="9"/></svg><span class="sr">γ₀</span>'
+  function definition(dataset){
     const mean=L('Avg.','平均'), success=L('Success','成功次数'), progress=L('Prog. %','进度 %')
     const split=[L('Atomic','原子'),L('Comp.','组合'),mean]
     const tasks=[success,progress]
@@ -37,147 +32,162 @@
     return name.replace('γ0','γ₀').replace('Ψ0','Ψ₀').replace('λ0','λ₀')
       .replace('(Ours)',L('(Ours)','（本文）')).replace('(multi-task)',L('(multi-task)','（多任务）')).replace('(single-task)',L('(single-task)','（单任务）'))
   }
-  function metricHead(text,col,group){
-    const th=document.createElement('th')
-    th.scope='col'
-    const button=document.createElement('button')
-    button.textContent=text
-    button.dataset.col=col
-    const name=group?group+' · '+text:text
-    button.setAttribute('aria-label',L('Sort by ','按此列排序　')+name)
-    button.addEventListener('click',()=>{
-      descending=sortColumn===col?!descending:true
-      sortColumn=col
-      renderRows()
-    })
-    th.append(button)
-    if(!group)th.rowSpan=2
-    return th
-  }
-  function header(groups){
-    const top=document.createElement('tr')
-    const sub=document.createElement('tr')
-    const label=document.createElement('th')
-    label.scope='col'
-    label.rowSpan=2
-    label.innerHTML='<span class="rank">#</span>'+L('Method','方法')
-    top.append(label)
-    for(const [title,start,metrics] of groups){
-      if(!metrics){
-        top.append(metricHead(title,start))
-        continue
-      }
-      const th=document.createElement('th')
-      th.textContent=title
-      th.scope='colgroup'
-      th.colSpan=metrics.length
-      top.append(th)
-      metrics.forEach((name,i)=>{
-        const cell=metricHead(name,start+i,title)
-        if(!i)cell.className='begin'
-        sub.append(cell)
-      })
-    }
-    table.tHead.replaceChildren(top,sub)
-  }
-  // All count denominators are fixed within a column. Compare the numerator
-  // for counts and the mean for values reported with standard deviations.
-  const score=val=>parseFloat(val)
-  function renderRows(){
+  function mount(root){
+    const dataset=Number(root.dataset.paperTable)-1
+    const label=$('h3',root)
     const rows=resultRows[dataset]
-    const groups=definition().groups
-    const positions=groups.flatMap(([name,start,cols])=>(cols||[name]).map((text,i)=>[start+i,i===0]))
-    const byScore=col=>(a,b)=>score(b[col])-score(a[col])
-    const order=rows.slice().sort((a,b)=>byScore(sortColumn)(a,b)||byScore(10)(a,b))
-    const ranked=order.map(row=>score(row[sortColumn]))
-    const distinct=rows[0].map((_,index)=>[...new Set(rows.map(r=>score(r[index])))].sort((a,b)=>b-a))
-    if(!descending)order.reverse()
-    for(const button of $$('thead button',table)){
-      const th=button.parentNode
-      if(+button.dataset.col===sortColumn)th.setAttribute('aria-sort',descending?'descending':'ascending')
-      else th.removeAttribute('aria-sort')
-    }
-    const body=table.tBodies[0]
-    body.replaceChildren()
-    for(const row of order){
-      const tr=body.insertRow()
-      if(row[0].startsWith('γ'))tr.className='ours'
+    root.append($('#benchmark-template').content.cloneNode(true))
+    const table=$('.leaderboard',root)
+    const viewport=$('.table-scroll',root)
+    const previous=$('.prev-columns',root), next=$('.next-columns',root)
+    const metric=$('.table-metric',root), note=$('.table-note',root)
+    const link=$('.csv',root)
+    metric.id=root.id+'-metric'
+    note.id=root.id+'-note'
+    for(const el of [table,viewport])el.setAttribute('aria-labelledby',label.id+' '+metric.id)
+    table.setAttribute('aria-describedby',note.id)
+    let sortColumn=10, descending=true
+    let data
+    function metricHead(text,col,group){
       const th=document.createElement('th')
-      th.scope='row'
-      const rank=document.createElement('span')
-      rank.className='rank'
-      rank.textContent=ranked.indexOf(score(row[sortColumn]))+1
-      th.append(rank,method(row[0]))
-      tr.append(th)
-      for(const [index,begin] of positions){
-        const cell=tr.insertCell()
-        cell.dataset.metric=index
-        if(begin && index!==10)cell.classList.add('begin')
-        if(index===sortColumn)cell.classList.add('sorted')
-        const [mean,dev]=row[index].split('±')
-        const value=document.createElement('span')
-        value.textContent=mean
-        const place=distinct[index].indexOf(score(mean))
-        if(place===0)value.className='best'
-        if(place===1)value.className='second'
-        cell.append(value)
-        if(dev!==undefined){
-          const small=document.createElement('small')
-          small.textContent='±'+dev
-          cell.append(small)
+      th.scope='col'
+      const button=document.createElement('button')
+      button.textContent=text
+      button.dataset.col=col
+      const name=group?group+' · '+text:text
+      button.setAttribute('aria-label',L('Sort by ','按此列排序　')+name)
+      button.addEventListener('click',()=>{
+        descending=sortColumn===col?!descending:true
+        sortColumn=col
+        renderRows()
+      })
+      th.append(button)
+      if(!group)th.rowSpan=2
+      return th
+    }
+    function header(groups){
+      const top=document.createElement('tr')
+      const sub=document.createElement('tr')
+      const label=document.createElement('th')
+      label.scope='col'
+      label.rowSpan=2
+      label.innerHTML='<span class="rank">#</span>'+L('Method','方法')
+      top.append(label)
+      for(const [title,start,metrics] of groups){
+        if(!metrics){
+          top.append(metricHead(title,start))
+          continue
+        }
+        const th=document.createElement('th')
+        th.textContent=title
+        th.scope='colgroup'
+        th.colSpan=metrics.length
+        top.append(th)
+        metrics.forEach((name,i)=>{
+          const cell=metricHead(name,start+i,title)
+          if(!i)cell.className='begin'
+          sub.append(cell)
+        })
+      }
+      table.tHead.replaceChildren(top,sub)
+    }
+    // All count denominators are fixed within a column. Compare the numerator
+    // for counts and the mean for values reported with standard deviations.
+    const score=val=>parseFloat(val)
+    function renderRows(){
+      const {groups}=data
+      const positions=groups.flatMap(([name,start,cols])=>(cols||[name]).map((text,i)=>[start+i,i===0]))
+      const byScore=col=>(a,b)=>score(b[col])-score(a[col])
+      const order=rows.slice().sort((a,b)=>byScore(sortColumn)(a,b)||byScore(10)(a,b))
+      const ranked=order.map(row=>score(row[sortColumn]))
+      const distinct=rows[0].map((_,index)=>[...new Set(rows.map(r=>score(r[index])))].sort((a,b)=>b-a))
+      if(!descending)order.reverse()
+      for(const button of $$('thead button',table)){
+        const th=button.parentNode
+        if(+button.dataset.col===sortColumn)th.setAttribute('aria-sort',descending?'descending':'ascending')
+        else th.removeAttribute('aria-sort')
+      }
+      const body=table.tBodies[0]
+      body.replaceChildren()
+      for(const row of order){
+        const tr=body.insertRow()
+        if(row[0].startsWith('γ'))tr.className='ours'
+        const th=document.createElement('th')
+        th.scope='row'
+        const rank=document.createElement('span')
+        rank.className='rank'
+        rank.textContent=ranked.indexOf(score(row[sortColumn]))+1
+        const name=document.createElement('span')
+        name.className='method-name'
+        name.textContent=method(row[0])
+        th.append(rank,name)
+        if(root.id==='humanoidarena' && row[0]==='RAX'){
+          const tag=document.createElement('span')
+          tag.className='method-type'
+          tag.lang='en'
+          tag.textContent='AGENT'
+          th.append(' ',tag)
+        }
+        tr.append(th)
+        for(const [index,begin] of positions){
+          const cell=tr.insertCell()
+          cell.dataset.metric=index
+          if(begin && index!==10)cell.classList.add('begin')
+          if(index===sortColumn)cell.classList.add('sorted')
+          const [mean,dev]=row[index].split('±')
+          const value=document.createElement('span')
+          value.textContent=mean
+          const place=distinct[index].indexOf(score(mean))
+          if(place===0)value.className='best'
+          if(place===1)value.className='second'
+          cell.append(value)
+          if(dev!==undefined){
+            const small=document.createElement('small')
+            small.textContent='±'+dev
+            cell.append(small)
+          }
         }
       }
+      // Export the current display order with unambiguous column headings.
+      const titles=groups.flatMap(([name,,metrics])=>metrics?metrics.map(m=>name+' / '+m):[name])
+      const cells=[[L('Method','方法'),...titles],...order.map(r=>[method(r[0]),...positions.map(([col])=>r[col])])]
+      const csv=cells.map(row=>row.map(s=>'"'+s.replaceAll('"','""')+'"').join(',')).join('\r\n')
+      link.href='data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+csv)
+      link.download='gamma0-'+label.textContent.replaceAll(' ','-').toLowerCase()+'.csv'
+      link.setAttribute('aria-label',L('Download '+label.textContent+' results as CSV','下载 '+label.textContent+' 的 CSV 成绩表'))
     }
-    // Export the current display order with unambiguous column headings.
-    const titles=groups.flatMap(([name,,metrics])=>metrics?metrics.map(m=>name+' / '+m):[name])
-    const cells=[[L('Method','方法'),...titles],...order.map(r=>[method(r[0]),...positions.map(([col])=>r[col])])]
-    const csv=cells.map(row=>row.map(s=>'"'+s.replaceAll('"','""')+'"').join(',')).join('\r\n')
-    const link=$('#csv')
-    link.href='data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+csv)
-    link.download='gamma0-'+labels[dataset].replaceAll(' ','-').toLowerCase()+'.csv'
-    link.setAttribute('aria-label',L('Download results as CSV','下载 CSV 成绩表'))
-  }
-  function scrollState(){
-    const max=viewport.scrollWidth-viewport.clientWidth
-    $('#scroll-table').hidden=max<2
-    previous.disabled=viewport.scrollLeft<2
-    next.disabled=viewport.scrollLeft>=max-2
-    viewport.classList.toggle('shifted',!previous.disabled)
-  }
-  function move(direction){
-    const pinned=table.tHead.rows[0].cells[0].offsetWidth
-    viewport.scrollBy({left:direction*Math.max(100,viewport.clientWidth-pinned-28),behavior:reducedMotion.matches?'instant':'smooth'})
-  }
-  previous.onclick=()=>move(-1)
-  next.onclick=()=>move(1)
-  viewport.addEventListener('scroll',scrollState,{passive:true})
-  new ResizeObserver(scrollState).observe(viewport)
-  // Repeat the film's custom glyph in dark ink. Keep the title text selectable.
-  const gammaMark='<svg class="result-gamma" aria-hidden="true" viewBox="-9 -7 275 316"><use href="#gamma" fill="currentColor" stroke="currentColor" stroke-width="9"/></svg><span class="sr">γ₀</span>'
-  function show(){
-    const data=definition()
-    const title=data.heading.replace('γ₀',gammaMark)
-    const headline=resultRows[dataset].find(row=>row[0].startsWith('γ')&&!row[0].includes('single-task'))
-    $('#summary').innerHTML='<strong>'+headline[10]+'<span>%</span></strong><div><h3>'+title+'</h3><p>'+data.intro+'</p></div>'
-    $('#table-title').textContent=labels[dataset]+' · '+(dataset===2?L('Success and progress','成功率与进度'):L('Success rate (%)','成功率（%）'))
-    $('#evaluation').textContent=data.note
-    table.dataset.setName=dataset
-    previous.setAttribute('aria-label',L('Previous columns','向左翻列'))
-    next.setAttribute('aria-label',L('Next columns','向右翻列'))
-    header(data.groups)
-    renderRows()
-    viewport.scrollLeft=0
-    scrollState()
-  }
-  sets.forEach(button=>button.onclick=()=>{
-    if(dataset===+button.dataset.set)return
-    dataset=+button.dataset.set
-    sortColumn=10
-    descending=true
-    pressed(sets,button)
+    function scrollState(){
+      const max=viewport.scrollWidth-viewport.clientWidth
+      $('.scroll-table',root).hidden=max<2
+      previous.disabled=viewport.scrollLeft<2
+      next.disabled=viewport.scrollLeft>=max-2
+      viewport.classList.toggle('shifted',!previous.disabled)
+    }
+    function move(direction){
+      const pinned=table.tHead.rows[0].cells[0].offsetWidth
+      viewport.scrollBy({left:direction*Math.max(100,viewport.clientWidth-pinned-28),behavior:reducedMotion.matches?'instant':'smooth'})
+    }
+    previous.onclick=()=>move(-1)
+    next.onclick=()=>move(1)
+    viewport.addEventListener('scroll',scrollState,{passive:true})
+    const resize=new ResizeObserver(scrollState)
+    resize.observe(viewport)
+    resize.observe(table)
+    function show(){
+      data=definition(dataset)
+      const title=data.heading.replace('γ₀',gammaMark)
+      const headline=rows.find(row=>row[0].startsWith('γ')&&!row[0].includes('single-task'))
+      $('.result-summary',root).innerHTML='<strong>'+headline[10]+'<span>%</span></strong><div><h4>'+title+'</h4><p>'+data.intro+'</p></div>'
+      metric.textContent=dataset===2?L('Success and progress','成功率与进度'):L('Success rate (%)','成功率（%）')
+      $('.evaluation',root).textContent=data.note
+      previous.setAttribute('aria-label',label.textContent+' · '+L('Previous columns','向左翻列'))
+      next.setAttribute('aria-label',label.textContent+' · '+L('Next columns','向右翻列'))
+      header(data.groups)
+      renderRows()
+      scrollState()
+    }
+    document.addEventListener('language-change',show)
     show()
-  })
-  document.addEventListener('language-change',show)
-  show()
+  }
+  $$('#results .benchmark').forEach(mount)
 })()
-

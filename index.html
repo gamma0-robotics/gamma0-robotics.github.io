@@ -12,11 +12,11 @@
   <link rel="icon" href="assets/brand/gamma.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/instrument-sans.woff2">
   <link rel="preload" as="image" href="assets/posters/wall.webp">
-  <link rel="stylesheet" href="style.css?v=1.3.2">
+  <link rel="stylesheet" href="style.css?v=1.4.0">
   <script src="wall-map.js" defer></script>
   <script src="site.js?v=1.3.1" defer></script>
   <script src="results-data.js" defer></script>
-  <script src="results.js" defer></script>
+  <script src="results.js?v=1.4.0" defer></script>
   <script src="wall.js?v=1.3.2" defer></script>
 </head>
 <body>
@@ -162,33 +162,37 @@
   </section>
   <section class="results paper" id="results" aria-labelledby="results-title">
     <div class="wrap">
-      <div class="results-head">
-        <h2 id="results-title" data-zh="实验结果">Results</h2>
-        <div class="filters" role="group" aria-label="Evaluation">
-          <button data-set="0" aria-pressed="true">LocoManiLab</button>
-          <button data-set="1" aria-pressed="false">HumanoidArena</button>
-          <button data-set="2" aria-pressed="false" data-zh="G1 真机">Unitree G1</button>
+      <h2 class="results-head" id="results-title" data-zh="实验结果">Results</h2>
+      <article class="benchmark" id="humanoidarena" data-paper-table="2" aria-labelledby="humanoidarena-title">
+        <h3 id="humanoidarena-title">HumanoidArena Base</h3>
+      </article>
+      <article class="benchmark" id="locomanilab" data-paper-table="1" aria-labelledby="locomanilab-title">
+        <h3 id="locomanilab-title">LocoManiLab</h3>
+      </article>
+      <article class="benchmark" id="unitree-g1" data-paper-table="3" aria-labelledby="unitree-g1-title">
+        <h3 id="unitree-g1-title">Unitree G1</h3>
+      </article>
+      <template id="benchmark-template">
+        <div class="result-summary"></div>
+        <div class="table-actions">
+          <p class="table-metric"></p>
+          <div class="scroll-table" hidden>
+            <button class="prev-columns" aria-label="Previous columns"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="next-columns" aria-label="Next columns"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <a class="csv" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>CSV</a>
         </div>
-      </div>
-      <div id="summary" aria-live="polite"></div>
-      <div class="table-actions">
-        <h3 id="table-title"></h3>
-        <div id="scroll-table" hidden>
-          <button id="prev-columns" aria-label="Previous columns"><svg><use href="#arrow"/></svg></button>
-          <button id="next-columns" aria-label="Next columns"><svg><use href="#arrow"/></svg></button>
+        <div class="table-scroll" role="region" tabindex="0">
+          <table class="leaderboard">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
         </div>
-        <a id="csv" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>CSV</a>
-      </div>
-      <div class="table-scroll" role="region" aria-labelledby="table-title" tabindex="0">
-        <table id="leaderboard" aria-labelledby="table-title" aria-describedby="table-note">
-          <thead></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <div id="table-note">
-        <p class="legend"><span class="best" data-zh="最高分">Best</span><span class="second" data-zh="次高分">Second best</span><span data-zh="点击列名排序">Select a column to sort</span></p>
-        <p id="evaluation"></p>
-      </div>
+        <div class="table-note">
+          <p class="legend"><span class="best" data-zh="最高分">Best</span><span class="second" data-zh="次高分">Second best</span><span data-zh="点击列名排序">Select a column to sort</span></p>
+          <p class="evaluation"></p>
+        </div>
+      </template>
     </div>
   </section>
   <section class="experiments night" id="experiments" aria-labelledby="experiments-title">
@@ -222,6 +226,6 @@
   <div id="pan"><button type="button" id="diagram-zoom" aria-label="Zoom in"></button></div>
   <p data-zh="图 2　点击图片缩放，放大后可滚动查看细节。">Figure 2 &nbsp;·&nbsp; Click to zoom. Scroll to explore the enlarged figure.</p>
 </dialog>
-<script src="motion.js?v=1.3.0" defer></script>
+<script src="motion.js?v=1.4.0" defer></script>
 </body>
 </html>
