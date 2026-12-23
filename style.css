@@ -421,12 +421,9 @@ footer .wrap{border-top:1px solid #ffffff26;display:flex;align-items:center;just
 }
 .result-gamma:lang(zh-CN){vertical-align:-.15em}
 .result-summary p{max-width:52em;font-size:16px;margin-top:9px;color:#635c75}
-.table-actions,.table-actions a,.scroll-table,.scroll-table button,.legend{display:flex;align-items:center}
+.table-actions,.scroll-table,.scroll-table button,.legend{display:flex;align-items:center}
 .table-actions{gap:16px;margin-bottom:16px}
 .table-metric{margin-right:auto;letter-spacing:-.02em;font:570 clamp(17px,1.38vw,22px)/1.3 var(--font)}
-.table-actions a{font:580 14px/1 var(--font);color:#622daf;gap:6px;padding:7px 1px;letter-spacing:.015em}
-.table-actions a:hover{color:#471389}
-.table-actions a svg{width:18px;height:18px}
 .scroll-table{gap:8px}
 .scroll-table button{width:32px;height:32px;justify-content:center;border:1px solid #cfc7df;border-radius:50%;color:#4f248b}
 .scroll-table button:disabled{opacity:.32;cursor:initial}
@@ -483,7 +480,6 @@ footer .wrap{border-top:1px solid #ffffff26;display:flex;align-items:center;just
   .result-summary p{font-size:15px;margin-top:8px}
   .table-actions{gap:10px;margin-bottom:12px}
   .table-metric{font-size:15px;text-wrap:balance}
-  .table-actions a{font-size:12px;gap:4px}
   .scroll-table{gap:5px}
   .leaderboard tr>th[rowspan]:first-child,.leaderboard tbody th{padding-left:8px;padding-right:12px;font-size:12px}
   .leaderboard thead th[scope=colgroup]{height:36px}

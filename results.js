@@ -41,7 +41,6 @@
     const viewport=$('.table-scroll',root)
     const previous=$('.prev-columns',root), next=$('.next-columns',root)
     const metric=$('.table-metric',root), note=$('.table-note',root)
-    const link=$('.csv',root)
     metric.id=root.id+'-metric'
     note.id=root.id+'-note'
     for(const el of [table,viewport])el.setAttribute('aria-labelledby',label.id+' '+metric.id)
@@ -148,13 +147,6 @@
           }
         }
       }
-      // Export the current display order with unambiguous column headings.
-      const titles=groups.flatMap(([name,,metrics])=>metrics?metrics.map(m=>name+' / '+m):[name])
-      const cells=[[L('Method','方法'),...titles],...order.map(r=>[method(r[0]),...positions.map(([col])=>r[col])])]
-      const csv=cells.map(row=>row.map(s=>'"'+s.replaceAll('"','""')+'"').join(',')).join('\r\n')
-      link.href='data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+csv)
-      link.download='gamma0-'+label.textContent.replaceAll(' ','-').toLowerCase()+'.csv'
-      link.setAttribute('aria-label',L('Download '+label.textContent+' results as CSV','下载 '+label.textContent+' 的 CSV 成绩表'))
     }
     function scrollState(){
       const max=viewport.scrollWidth-viewport.clientWidth
