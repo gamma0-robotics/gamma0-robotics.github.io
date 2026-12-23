@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d0819">
+  <meta property="og:title" content="γ0: A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Watch a humanoid robot coordinate walking and manipulation across 18 real-world demonstrations.">
+  <title>γ0: A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation</title>
+  <meta name="description" content="Watch γ0 coordinate walking, reaching and grasping on a Unitree G1. Experiments, model architecture and results from Gamma Robotics and TeleAI.">
+  <link rel="icon" href="assets/brand/gamma.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/instrument-sans.woff2">
+  <link rel="preload" as="image" href="assets/posters/wall.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="wall-map.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="results-data.js" defer></script>
+  <script src="results.js" defer></script>
+  <script src="wall.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6.2 4.9c0-1 1.1-1.6 2-1.1l12 7.1c.8.5.8 1.7 0 2.2l-12 7.1c-.9.5-2-.1-2-1.1Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8.3 5.1v13.8M15.7 5.1v13.8" stroke-width="3.9" stroke-linecap="round"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M6.25 2.5h7.5L19.5 8v11.6c0 1.1-.9 1.9-2 1.9H6.25a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2Zm7 0v5a1 1 0 0 0 1 1h5M8 12.5h7.5M8 16h6"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1C5.92 1 1 6.04 1 12.26c0 4.96 3.13 9.18 7.51 10.68.55.1.75-.24.75-.54v-2.1c-3.06.68-3.7-1.33-3.7-1.33-.5-1.3-1.22-1.65-1.22-1.65-1-.69.08-.68.08-.68 1.1.08 1.68 1.15 1.68 1.15.97 1.73 2.56 1.23 3.19.94.1-.74.38-1.24.7-1.53-2.45-.28-5.02-1.25-5.02-5.56 0-1.23.42-2.24 1.13-3.03-.11-.29-.49-1.43.11-2.98 0 0 .93-.3 3.03 1.15a10.42 10.42 0 0 1 5.51 0c2.1-1.45 3.02-1.15 3.02-1.15.6 1.55.23 2.69.11 2.98a4.38 4.38 0 0 1 1.13 3.03c0 4.33-2.58 5.27-5.03 5.55.4.35.75 1.04.75 2.1v3.11c0 .3.2.65.76.54A11.25 11.25 0 0 0 23 12.26C23 6.04 18.07 1 12 1Z"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.25" height="7.25" rx="1.5"/><rect x="13.75" y="3" width="7.25" height="7.25" rx="1.5"/><rect x="3" y="13.75" width="7.25" height="7.25" rx="1.5"/><rect x="13.75" y="13.75" width="7.25" height="7.25" rx="1.5"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M4 13l8 8 8-8"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m16 0h-5v5"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5zM15 8.5q3.5 3.5 0 7M18.5 5q7 7 0 14"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5zM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.2" cy="10.2" r="7"/><path d="M15.5 15.5 21 21M7 10.2h6.4M10.2 7v6.4"/></symbol>
+</svg>
+<a class="skip" href="#demo" data-zh="跳至宣传片">Skip to demo</a>
+<header id="header">
+  <a class="brands" href="#overview" aria-label="Gamma Robotics and TeleAI">
+    <img width="1084" height="361" src="assets/brand/gamma-white.png" alt="Gamma Robotics">
+    <span class="brand-divider"></span><span class="tele">Tele<span>AI</span></span>
+  </a>
+  <nav id="navigation" aria-label="Sections">
+    <a href="#overview" data-zh="概览" aria-current="location">Overview</a>
+    <a href="#demo" data-zh="宣传片">Demo</a>
+    <a href="#method" data-zh="方法">Method</a>
+    <a href="#results" data-zh="结果">Results</a>
+    <a href="#experiments" data-zh="真机实验">Real-world trials</a>
+  </nav>
+  <div class="header-actions">
+    <button id="language" aria-label="切换至中文"><svg><use href="#globe"/></svg><span lang="zh-CN">中文</span></button>
+    <button id="menu-toggle" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+  </div>
+</header>
+<main>
+  <section id="overview" class="hero" aria-labelledby="hero-title">
+    <div class="stage" aria-hidden="true"></div>
+    <video id="atlas" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div id="wall" role="group" aria-label="Video wall"></div>
+    <div class="atmosphere"></div>
+    <canvas id="trails" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <h1 id="hero-title" aria-label="γ0: A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation">
+        <svg class="wordmark" viewBox="-10 -9 277 320" aria-hidden="true">
+          <defs>
+            <!-- Original γ₀ contour used in the V51 title sequence. -->
+            <path id="gamma" clip-rule="evenodd" fill-rule="evenodd" d="M0 42 C8 17 24 3 47 3 C92 3 105 72 108 150 C143 98 166 50 180 11 C181 7 184 5 189 5 L223 5 C201 66 157 128 108.5 185 C108 251 94 298 58 298 C41 298 30 287 32 268 C34 245 53 219 80 184 C77 96 63 36 34 36 C23 36 13 41 5 50 C3 47 1 45 0 42Z M80.5 208 C58 239 47 263 55 270 C64 280 80 251 80.5 208Z M256.5 232 A51.5 67 0 1 1 153.5 232 A51.5 67 0 1 1 256.5 232Z M237.2 232 A32.2 50.8 0 1 1 172.8 232 A32.2 50.8 0 1 1 237.2 232Z"/>
+            <linearGradient id="pearl" x1=".15" y1="0" x2=".7" y2="1">
+              <stop stop-color="#fdfaff"/><stop offset=".21" stop-color="#ece5ff"/><stop offset=".39" stop-color="#cab0ff"/>
+              <stop offset=".48" stop-color="#eee1ff"/><stop offset=".52" stop-color="#fff5ff"/><stop offset=".6" stop-color="#e3ccff"/><stop offset=".79" stop-color="#ac83ff"/><stop offset="1" stop-color="#c1c0ff"/>
+            </linearGradient>
+            <linearGradient id="rim" x1="0" x2=".8" y1="0" y2="1">
+              <stop stop-color="white"/><stop offset=".33" stop-color="#a887f6"/><stop offset=".58" stop-color="white"/><stop offset=".86" stop-color="#977bff"/><stop offset="1" stop-color="#f6e8ff"/>
+            </linearGradient>
+            <linearGradient id="glint" x1=".1" y1="0" x2="1" y2=".56">
+              <stop stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".53" stop-color="#fff"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="mask"><use href="#gamma"/></clipPath>
+          </defs>
+          <use href="#gamma" fill="#8454ff" class="glow-ink"/>
+          <use href="#gamma" fill="#8561e2" stroke="#ccbfff" stroke-width="1.4" transform="translate(1.5 3.1)"/>
+          <use href="#gamma" fill="url(#pearl)" stroke="url(#rim)" stroke-width="2.5"/>
+          <g clip-path="url(#mask)" clip-rule="evenodd">
+            <use href="#gamma" fill="none" stroke="url(#rim)" stroke-width="9" opacity=".48"/>
+            <use href="#gamma" fill="none" stroke="white" transform="translate(1.8 -1.9)" stroke-width="1.5"/>
+            <rect class="glint" x="-40%" width="180%" height="100%" fill="url(#glint)"/></g>
+        </svg>
+        <span class="sr">γ0: </span><span class="line">A Coarse-to-Fine <span class="compound">World-Action</span> Model</span> <span class="line">for Humanoid <span class="compound">Loco-Manipulation</span></span>
+      </h1>
+      <div class="primary-links">
+        <a id="watch" class="pill watch" href="#demo"><svg><use href="#play"/></svg><span data-zh="观看演示">Watch demo</span></a>
+        <a class="pill resource" data-resource="paper" role="button" tabindex="0" aria-haspopup="true"><svg><use href="#file"/></svg><span data-zh="论文">Paper</span></a>
+        <a class="pill resource" data-resource="github" role="button" tabindex="0" aria-haspopup="true"><svg><use href="#github"/></svg>GitHub</a>
+      </div>
+      <div id="notice" role="status"></div>
+    </div>
+    <div class="hero-controls">
+      <button id="explore" aria-expanded="false" aria-controls="wall"><svg><use href="#grid"/></svg><span>Explore video wall</span></button>
+      <a class="next-section" href="#demo" aria-label="Scroll to demo"><svg><use href="#down"/></svg></a>
+      <button class="circle" id="freeze" aria-label="Pause video wall"><svg><use href="#pause"/></svg></button>
+    </div>
+  </section>
+  <section class="demo night" id="demo" aria-labelledby="film-title">
+    <div class="wrap">
+      <h2 id="film-title"><span data-zh=" 技术概览">Introducing </span><svg aria-hidden="true" viewBox="-10 -9 277 320"><use href="#gamma" fill="url(#pearl)"/></svg><span class="sr">γ₀</span></h2>
+      <div class="film-stage">
+        <div id="film" class="film-frame">
+          <video playsinline controls preload="none" poster="assets/posters/film-en.webp" src="assets/video/Gamma_Demo_V51_EN_R2.mp4" lang="en" aria-labelledby="film-title"></video>
+        </div>
+      </div>
+      <div class="chapters" role="group" aria-label="Film chapters">
+        <button data-time="0" aria-pressed="true"><small>00:00</small><span data-zh="连续真机演示">Autonomous run</span></button>
+        <button data-time="131.84"><small>02:11</small><span data-zh="第一视角数据采集">Human demonstrations</span></button>
+        <button data-time="193.28"><small>03:13</small><span data-zh="模型架构">Model architecture</span></button>
+        <button data-time="271.88"><small>04:31</small><span data-zh="泛化实验">Generalization</span></button>
+      </div>
+      <div class="abstract" id="abstract">
+        <div class="abstract-side">
+          <h3 class="eyebrow" data-zh="摘要">Abstract</h3>
+          <svg class="constellation" viewBox="-10 -9 277 320" aria-hidden="true">
+            <defs>
+              <pattern id="pinpoints" width="7" height="7" patternUnits="userSpaceOnUse">
+                <circle cx="3.5" cy="3.5" r="1.75" fill="#d2b6ff"/>
+              </pattern>
+            </defs>
+            <use href="#gamma" fill="url(#pinpoints)"/>
+          </svg>
+        </div>
+        <div>
+          <p data-zh="人形机器人在执行全身移动操作时，需要持续协调自身在环境中的移动方式与操作物体的方式。大规模采集全身动作示范的成本高昂，使得机器人在不同任务和环境中学习这种协调能力尤为困难。">Humanoid whole-body loco-manipulation requires continuous coordination between how a robot moves through its environment and how it interacts with objects. Learning such coordination across diverse tasks and environments remains challenging, particularly given the cost of collecting large-scale whole-body demonstrations.</p>
+          <p data-zh="本报告提出了 γ₀，一种由粗到细的世界动作模型，用于人形机器人的全身移动操作。我们观察到，不同的全身动作可以实现相同的手物交互。利用这种灵活性，我们可以从大规模人类第一视角示范中学习交互先验，并用这些先验指导全身运动生成。">In this report, we present γ₀, a coarse-to-fine world-action model for humanoid whole-body loco-manipulation. Our approach builds on the observation that the same hand–object interaction can be realized through different whole-body motions. This flexibility allows us to learn interaction priors from large-scale egocentric human demonstrations and use them to guide whole-body motion generation.</p>
+          <p data-zh="γ₀ 在三个抽象层级上运行。System 2 通过联合预测未来的第一视角视频、根节点运动、双腕轨迹和手部构型，预判交互过程。System 1 在这些预测的基础上生成协调的全身运动，System 0 则通过高频反馈跟踪由此得到的参考运动。有向注意力掩码将两个生成系统耦合在同一去噪过程中，使不断更新的交互预测能够引导全身运动生成。">γ₀ operates at three levels of abstraction. System 2 anticipates interactions by jointly predicting future egocentric video, root motion, wrist trajectories, and hand configurations. System 1 completes these predictions with coordinated whole-body motion, while System 0 tracks the resulting motion references through high-frequency feedback. A directed attention mask couples the two generative systems within a single denoising process, guiding whole-body motion generation through evolving interaction predictions.</p>
+          <p data-zh="我们使用超过 11,000 小时的第一视角操作示范训练 γ₀，这些示范的运动标注详略不一。最后，我们在 LocoManiLab 和 HumanoidArena 上评估了 γ₀。在 LocoManiLab 的 234 项任务中，γ₀ 的总体成功率为 44.5%。在 Unitree G1 上的真机部署进一步表明，γ₀ 能够通过持续的闭环执行协调移动与操作。">We train γ₀ on over 11,000 hours of egocentric manipulation demonstrations with varying levels of motion annotation. Finally, we evaluate γ₀ on LocoManiLab and HumanoidArena, achieving a 44.5% overall success rate across 234 tasks on LocoManiLab. Real-world deployment on the Unitree G1 further demonstrates the ability of γ₀ to coordinate locomotion and manipulation through continuous closed-loop execution.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="method paper" id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <h3 class="eyebrow" data-zh="方法概述">Method</h3>
+      <h2 id="method-title" data-zh="从手部交互到全身运动">From hand movements to whole-body motion</h2>
+      <div class="systems" role="group" aria-label="Model systems">
+        <button data-system="2" aria-pressed="true"><small>System 2</small><strong data-zh="末端轨迹预测">Interaction prediction</strong></button>
+        <button data-system="1" aria-pressed="false"><small>System 1</small><strong data-zh="全身运动生成">Motion generation</strong></button>
+        <button data-system="0" aria-pressed="false"><small>System 0</small><strong data-zh="高频运动控制">Feedback control</strong></button>
+      </div>
+      <div class="system-panel">
+        <video muted playsinline loop preload="none" id="system-video" poster="assets/posters/system-2.webp" aria-label="System 2"></video>
+        <button class="circle" id="system-play" aria-label="Pause animation"><svg><use href="#pause"/></svg></button>
+      </div>
+      <div class="explanation">
+        <p data-explanation="2" data-zh="System 2 根据指令、相机画面和本体状态，联合预测未来的第一视角画面、身体根节点运动、双腕轨迹和手部姿态。">Given an instruction, a camera view and the robot’s current state, System 2 predicts future first-person video alongside the motion of the root, wrists and fingers.</p>
+        <p data-explanation="1" hidden data-zh="System 1 根据预测的交互状态生成双腿、躯干和手臂的协调运动。两个生成系统共同去噪，定向注意力让交互预测引导全身动作。">System 1 coordinates the legs, torso and arms to realize the predicted interaction. Both systems denoise together, with directed attention carrying information from interaction to motion.</p>
+        <p data-explanation="0" hidden data-zh="在 Unitree G1 上，System 0 以 50 Hz 读取本体感知反馈，跟踪全身参考动作、维持平衡。模型同时根据最新观测异步更新计划。">On the Unitree G1, System 0 uses body feedback to track the motion reference at 50 Hz and maintain balance while the model updates its plan asynchronously.</p>
+        <button id="figure-trigger"><svg><use href="#zoom"/></svg><span data-zh="查看架构图">View architecture</span></button>
+      </div>
+    </div>
+  </section>
+  <section class="results paper" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <div class="results-head">
+        <h2 id="results-title" data-zh="实验结果">Results</h2>
+        <div class="filters" role="group" aria-label="Evaluation">
+          <button data-set="0" aria-pressed="true">LocoManiLab</button>
+          <button data-set="1" aria-pressed="false">HumanoidArena</button>
+          <button data-set="2" aria-pressed="false" data-zh="G1 真机">Unitree G1</button>
+        </div>
+      </div>
+      <div id="summary" aria-live="polite"></div>
+      <div class="table-actions">
+        <h3 id="table-title"></h3>
+        <div id="scroll-table" hidden>
+          <button id="prev-columns" aria-label="Previous columns"><svg><use href="#arrow"/></svg></button>
+          <button id="next-columns" aria-label="Next columns"><svg><use href="#arrow"/></svg></button>
+        </div>
+        <a id="csv" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>CSV</a>
+      </div>
+      <div class="table-scroll" role="region" aria-labelledby="table-title" tabindex="0">
+        <table id="leaderboard" aria-labelledby="table-title" aria-describedby="table-note">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="table-note">
+        <p class="legend"><span class="best" data-zh="最高分">Best</span><span class="second" data-zh="次高分">Second best</span><span data-zh="点击列名排序">Select a column to sort</span></p>
+        <p id="evaluation"></p>
+      </div>
+    </div>
+  </section>
+  <section class="experiments night" id="experiments" aria-labelledby="experiments-title">
+    <div class="wrap">
+      <h2 id="experiments-title" data-zh="真机实验">Real-world experiments</h2>
+      <div class="filters" aria-label="Trial categories" role="group">
+        <button aria-pressed="true" data-group="0"><span data-zh="任务演示">Task demonstrations</span><sup>16</sup></button>
+        <button aria-pressed="false" data-group="1"><span data-zh="鲁棒性">Robustness</span><sup>2</sup></button>
+      </div>
+      <div id="trials"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="#overview" class="brands"><img width="1084" height="361" src="assets/brand/gamma-white.png" alt="Gamma Robotics"><span class="brand-divider"></span><span class="tele">Tele<span>AI</span></span></a>
+    <a class="back" href="#overview"><span data-zh="回到顶部">Back to top</span><svg><use href="#down"/></svg></a>
+  </div>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head"><h2 id="viewer-title"></h2><button class="circle close-dialog" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+  <div id="viewer-video"></div>
+  <div class="viewer-tools">
+    <button class="circle previous" aria-label="Previous trial"><svg><use href="#arrow"/></svg></button>
+    <span></span>
+    <button class="circle next" aria-label="Next trial"><svg><use href="#arrow"/></svg></button>
+  </div>
+</dialog>
+<dialog id="diagram" aria-labelledby="diagram-title">
+  <div class="viewer-head"><h2 id="diagram-title" data-zh="γ₀ 的模型架构与训练">Architecture and training of γ₀</h2><button class="circle close-dialog" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+  <div id="pan"><button aria-label="Zoom in" id="diagram-zoom"><img loading="lazy" alt="Model architecture, directed attention mask and three-stage training from Figure 2" width="2950" height="1750" src="assets/figures/architecture.png"></button></div>
+  <p data-zh="图 2　点击图片缩放。">Figure 2 &nbsp;·&nbsp; Select the figure to zoom.</p>
+</dialog>
+<script src="motion.js" defer></script>
+</body>
+</html>
