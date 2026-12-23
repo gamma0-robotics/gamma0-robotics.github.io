@@ -9,14 +9,14 @@
   <meta property="og:description" content="Watch a humanoid robot coordinate walking and manipulation across 18 real-world demonstrations.">
   <title>γ0: A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation</title>
   <meta name="description" content="Watch γ0 coordinate walking, reaching and grasping on a Unitree G1. Experiments, model architecture and results from Gamma Robotics and TeleAI.">
-  <link rel="icon" href="assets/brand/gamma.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/gamma.svg?v=1.5.0" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/instrument-sans.woff2">
   <link rel="preload" as="image" href="assets/posters/wall.webp">
-  <link rel="stylesheet" href="style.css?v=1.4.1">
+  <link rel="stylesheet" href="style.css?v=1.5.0">
   <script src="wall-map.js" defer></script>
   <script src="site.js?v=1.3.1" defer></script>
   <script src="results-data.js" defer></script>
-  <script src="results.js?v=1.4.1" defer></script>
+  <script src="results.js?v=1.5.0" defer></script>
   <script src="wall.js?v=1.3.2" defer></script>
 </head>
 <body>
@@ -40,8 +40,9 @@
 <a class="skip" href="#demo" data-zh="跳至宣传片">Skip to demo</a>
 <header id="header">
   <a class="brands" href="#overview" aria-label="Gamma Robotics and TeleAI">
-    <img width="1084" height="361" src="assets/brand/gamma-white.png" alt="Gamma Robotics">
-    <span class="brand-divider"></span><span class="tele">Tele<span>AI</span></span>
+    <span class="brand-gamma" aria-hidden="true"></span>
+    <span class="brand-divider" aria-hidden="true"></span>
+    <span class="brand-teleai" aria-hidden="true"></span>
   </a>
   <nav id="navigation" aria-label="Sections">
     <a href="#overview" data-zh="概览" aria-current="location">Overview</a>
@@ -149,12 +150,21 @@
         <figcaption>
           <div class="figure-info">
             <span class="figure-number" data-zh="图 2">Figure 2</span>
-            <h3 class="figure-title"><span data-zh="">Architecture and training of </span><svg class="result-gamma" aria-hidden="true" viewBox="-9 -7 275 316"><use href="#gamma" fill="currentColor" stroke="currentColor" stroke-width="9"/></svg><span class="sr">γ₀</span><span data-zh=" 的模型架构与训练。">.</span></h3>
+            <h3 class="figure-title"><span data-zh="">Overview of </span><svg class="result-gamma" aria-hidden="true" viewBox="-9 -7 275 316"><use href="#gamma" fill="currentColor" stroke="currentColor" stroke-width="9"/></svg><span class="sr">γ₀</span><span data-zh=" 概述。">.</span></h3>
           </div>
           <div class="figure-notes">
-            <p><b>(a)</b> <span data-zh="System 2 和 System 1 联合生成未来视频的潜在表示、交互和全身运动。在 G1 真机上，HEFT 以 50 Hz 的频率跟踪身体参考动作，System 2 同时提供手指控制指令。图中的录制画面展示了多个时间窗口内的预测目标。">Systems 2 and 1 jointly generate future video latents, interactions, and whole-body motion. On the physical G1, HEFT tracks the body reference at 50 Hz while System 2 supplies finger commands. The recorded frames illustrate prediction targets across multiple windows.</span></p>
-            <p><b>(b)</b> <span data-zh="未来视频与交互的 token 相互关注。运动 token 只关注交互和运动 token。">Future video and interaction tokens attend to each other. Motion tokens attend only to interaction and motion tokens.</span></p>
-            <p><b>(c)</b> <span data-zh="模型先进行第一视角预训练，再进行全身运动中期训练，最后针对具体任务微调。中期训练的两张图像来自两次不同的录制。">Egocentric pretraining precedes whole-body mid-training and task-specific fine-tuning. The two mid-training images come from separate recordings.</span></p>
+            <p>
+              <b>(a)</b>
+              <span><strong data-zh="由粗到细的世界动作模型。">Coarse-to-fine world-action model.</strong><span data-zh="在同一次去噪过程中，System&nbsp;2 预测交互 "> Within a single denoising process, System&nbsp;2 anticipates the interaction </span><math><mi>A</mi></math><span data-zh=" 及其产生的视觉结果 "> and its visual consequences </span><math><msub><mi>V</mi><mi>f</mi></msub></math><span data-zh="，System&nbsp;1 则生成实现该交互所需的协调全身运动 ">, while System&nbsp;1 generates the coordinated whole-body motion </span><math><mi>M</mi></math><span data-zh="。System&nbsp;0 以 50&#8239;Hz 的频率跟踪生成的参考运动。"> required to realize the interaction. System&nbsp;0 tracks the resulting motion reference at 50&#8239;Hz.</span></span>
+            </p>
+            <p>
+              <b>(b)</b>
+              <span><strong data-zh="定向注意力掩码。">Directed attention mask.</strong><span data-zh="视频 token 和交互 token 之间的双向注意力使两项预测得以共同细化。全身运动 token 仅通过交互状态 "> Mutual attention between video and interaction tokens enables joint refinement of the two predictions. Whole-body motion tokens receive visual information exclusively through the interaction states </span><math><msub><mi mathvariant="normal">ℋ</mi><mi>A</mi></msub></math><span data-zh=" 接收视觉信息，使运动生成更专注于预期交互。">, encouraging motion generation to focus on the intended interaction.</span></span>
+            </p>
+            <p>
+              <b>(c)</b>
+              <span><strong data-zh="渐进式训练方案。">Progressive training recipe.</strong><span data-zh="γ₀ 从大规模人类第一视角示范中学习交互先验，在中期训练中逐步引入全身运动监督，并通过微调适配目标任务。"> Starting with interaction priors learned from large-scale egocentric human demonstrations, γ₀ progressively incorporates whole-body motion supervision during mid-training and adapts to target tasks through fine-tuning.</span></span>
+            </p>
           </div>
         </figcaption>
       </figure>
@@ -164,13 +174,13 @@
     <div class="wrap">
       <h2 class="results-head" id="results-title" data-zh="实验结果">Results</h2>
       <article class="benchmark" id="humanoidarena" data-paper-table="2" aria-labelledby="humanoidarena-title">
-        <h3 id="humanoidarena-title">HumanoidArena Base</h3>
+        <h3 id="humanoidarena-title">HumanoidArena</h3>
       </article>
       <article class="benchmark" id="locomanilab" data-paper-table="1" aria-labelledby="locomanilab-title">
         <h3 id="locomanilab-title">LocoManiLab</h3>
       </article>
       <article class="benchmark" id="unitree-g1" data-paper-table="3" aria-labelledby="unitree-g1-title">
-        <h3 id="unitree-g1-title">Unitree G1</h3>
+        <h3 id="unitree-g1-title">Real Robot</h3>
       </article>
       <template id="benchmark-template">
         <div class="result-summary"></div>
@@ -207,7 +217,11 @@
 </main>
 <footer>
   <div class="wrap">
-    <a href="#overview" class="brands"><img width="1084" height="361" src="assets/brand/gamma-white.png" alt="Gamma Robotics"><span class="brand-divider"></span><span class="tele">Tele<span>AI</span></span></a>
+    <a class="brands" href="#overview" aria-label="Gamma Robotics and TeleAI">
+      <span class="brand-gamma" aria-hidden="true"></span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-teleai" aria-hidden="true"></span>
+    </a>
     <a class="back" href="#overview"><span data-zh="回到顶部">Back to top</span><svg><use href="#down"/></svg></a>
   </div>
 </footer>

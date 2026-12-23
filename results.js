@@ -17,13 +17,13 @@
     if(dataset===1)return {
       heading:L('γ₀ completed 314 of 420 trials with one policy','γ₀ 用同一策略完成 420 次测试中的 314 次'),
       intro:L('Selecting a configuration for each of the seven tasks raised success to 85.00% (357/420). Selection on the evaluation seeds may overestimate performance.','为七项任务分别选择配置后，成功率达到 85.00%（357/420）。使用评测种子筛选配置可能高估性能。'),
-      note:L('Table 2 · HumanoidArena Base with SONIC. All seven tasks carry equal weight. Values show mean ± standard deviation across seeds where reported. The single-task result uses the best first run per task from 81 task–configuration pairs. The multi-task result uses one checkpoint with fixed inference settings.','表 2 · HumanoidArena Base 使用 SONIC，七项任务等权重。原表提供标准差时，以均值 ± 跨种子标准差展示。单任务结果从 81 个任务与配置组合中按任务选取首次运行成绩最佳的配置。多任务结果使用同一模型和固定的推理设置。'),
+      note:L('Table 2 · HumanoidArena with SONIC. All seven tasks carry equal weight. Values show mean ± standard deviation across seeds where reported. The single-task result uses the best first run per task from 81 task–configuration pairs. The multi-task result uses one checkpoint with fixed inference settings.','表 2 · HumanoidArena 使用 SONIC，七项任务等权重。原表提供标准差时，以均值 ± 跨种子标准差展示。单任务结果从 81 个任务与配置组合中按任务选取首次运行成绩最佳的配置。多任务结果使用同一模型和固定的推理设置。'),
       groups:[[overall,10],[L('Human–object interaction (HOI)','人与物体交互（HOI）'),1,['Football','DoubleDesk','P&PBox',mean]],[L('Human–scene interaction (HSI)','人与场景交互（HSI）'),5,['OpenDoor','SitSofa','Boxing','VisNavi',mean]]]
     }
     return {
       heading:L('γ₀ completed 30 of 40 trials without assistance','γ₀ 在 40 次真机测试中独立完成 30 次'),
       intro:L('Across all four household tasks, γ₀ completed 89.6% of the reference steps on average, including trials that ended in failure.','在四项家庭任务中，计入未成功的尝试后，γ₀ 平均完成了 89.6% 的参考步骤。'),
-      note:L('Table 3 · Unitree G1. Five policies ran ten trials each on four tasks, for 200 trials in total. Success counts completed trials. SR is the success rate. Progress measures the share of reference steps completed.','表 3 · Unitree G1。五个策略各执行四项任务，每项任务测试十次，共 200 次。成功次数统计独立完成任务的次数，进度为已完成的参考步骤占比。'),
+      note:L('Table 3 · Real Robot. Five policies ran ten trials each on four tasks, for 200 trials in total. Success counts completed trials. SR is the success rate. Progress measures the share of reference steps completed.','表 3 · 真机实验。五个策略各执行四项任务，每项任务测试十次，共 200 次。成功次数统计独立完成任务的次数，进度为已完成的参考步骤占比。'),
       groups:[[overall,9,[success,L('SR %','成功率 %'),progress]],[L('Make the bed','整理床铺'),1,tasks],[L('Put away the cup','收纳水杯'),3,tasks],[L('Fetch a drink','取饮料'),5,tasks],[L('Move the pillow','搬抱枕'),7,tasks]]
     }
   }
