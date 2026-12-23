@@ -15,8 +15,8 @@
       groups:[[overall,10],[L('Seen tasks','已见任务'),1,split],[L('Unseen tasks','未见任务'),4,split],[L('Unseen scenes','未见场景'),7,split]]
     }
     if(dataset===1)return {
-      heading:L('γ₀ completed 314 of 420 trials with one policy','γ₀ 用同一策略完成 420 次测试中的 314 次'),
-      intro:L('Selecting a configuration for each of the seven tasks raised success to 85.00% (357/420). Selection on the evaluation seeds may overestimate performance.','为七项任务分别选择配置后，成功率达到 85.00%（357/420）。使用评测种子筛选配置可能高估性能。'),
+      heading:L('γ₀ completed 357 of 420 trials in the single-task setting','γ₀ 在 420 次单任务测试中成功完成 357 次'),
+      intro:L('We selected a configuration for each task using the evaluation seeds, which may inflate the single-task score. With one policy for all seven tasks, γ₀ achieved 74.76% (314/420).','单任务评测为每项任务分别选择配置。使用评测种子筛选配置可能高估单任务成绩。七项任务共用同一策略时，γ₀ 的成功率为 74.76%（314/420）。'),
       note:L('Table 2 · HumanoidArena with SONIC. All seven tasks carry equal weight. Values show mean ± standard deviation across seeds where reported. The single-task result uses the best first run per task from 81 task–configuration pairs. The multi-task result uses one checkpoint with fixed inference settings.','表 2 · HumanoidArena 使用 SONIC，七项任务等权重。原表提供标准差时，以均值 ± 跨种子标准差展示。单任务结果从 81 个任务与配置组合中按任务选取首次运行成绩最佳的配置。多任务结果使用同一模型和固定的推理设置。'),
       groups:[[overall,10],[L('Human–object interaction (HOI)','人与物体交互（HOI）'),1,['Football','DoubleDesk','P&PBox',mean]],[L('Human–scene interaction (HSI)','人与场景交互（HSI）'),5,['OpenDoor','SitSofa','Boxing','VisNavi',mean]]]
     }
@@ -168,8 +168,11 @@
     function show(){
       data=definition(dataset)
       const title=data.heading.replace('γ₀',gammaMark)
-      const headline=rows.find(row=>row[0].startsWith('γ')&&!row[0].includes('single-task'))
-      $('.result-summary',root).innerHTML='<strong>'+headline[10]+'<span>%</span></strong><div><h4>'+title+'</h4><p>'+data.intro+'</p></div>'
+      const headline=dataset===1
+        ? rows.find(([name])=>name==='γ0 (single-task)')
+        : rows.find(([name])=>name.startsWith('γ'))
+      const percentage=dataset===1?Number(headline[10]):headline[10]
+      $('.result-summary',root).innerHTML='<strong>'+percentage+'<span>%</span></strong><div><h4>'+title+'</h4><p>'+data.intro+'</p></div>'
       metric.textContent=dataset===2?L('Success and progress','成功率与进度'):L('Success rate (%)','成功率（%）')
       $('.evaluation',root).textContent=data.note
       previous.setAttribute('aria-label',label.textContent+' · '+L('Previous columns','向左翻列'))
