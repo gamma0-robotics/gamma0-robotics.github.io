@@ -414,7 +414,7 @@ const pane=$('#pan')
 const figureTrigger=$('#figure-trigger')
 const methodImage=$('img',figureTrigger)
 function labelDiagram(){
-  figureTrigger.setAttribute('aria-label',locale('Zoom in on Figure 2','放大图 2'))
+  figureTrigger.setAttribute('aria-label',locale('Zoom in on the model diagram','放大模型架构图'))
   methodImage.alt=locale('The world-action model, its directed attention mask and the three stages of training','世界动作模型、定向注意力掩码和三阶段训练流程')
   $('.close-dialog',diagram).setAttribute('aria-label',locale('Close','关闭'))
   zoom.setAttribute('aria-label',zoom.classList.contains('large')?locale('Zoom out','缩小'):locale('Zoom in','放大'))
@@ -475,4 +475,3 @@ $('#language').addEventListener('click',()=>{
 })
 renderTrials()
 syncNav()
-
