@@ -12,12 +12,12 @@
   <link rel="icon" href="assets/brand/gamma.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/instrument-sans.woff2">
   <link rel="preload" as="image" href="assets/posters/wall.webp">
-  <link rel="stylesheet" href="style.css?v=1.3.1">
+  <link rel="stylesheet" href="style.css?v=1.3.2">
   <script src="wall-map.js" defer></script>
   <script src="site.js?v=1.3.1" defer></script>
   <script src="results-data.js" defer></script>
   <script src="results.js" defer></script>
-  <script src="wall.js" defer></script>
+  <script src="wall.js?v=1.3.2" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -58,7 +58,7 @@
 <main>
   <section id="overview" class="hero" aria-labelledby="hero-title">
     <div class="stage" aria-hidden="true"></div>
-    <video id="atlas" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video id="atlas" autoplay muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div id="wall" role="group" aria-label="Video wall"></div>
     <div class="atmosphere"></div>
     <canvas id="trails" aria-hidden="true"></canvas>
@@ -100,7 +100,6 @@
     <div class="hero-controls">
       <button id="explore" aria-expanded="false" aria-controls="wall"><svg><use href="#grid"/></svg><span>Explore video wall</span></button>
       <a class="next-section" href="#demo" aria-label="Scroll to demo"><svg><use href="#down"/></svg></a>
-      <button class="circle" id="freeze" aria-label="Pause video wall"><svg><use href="#pause"/></svg></button>
     </div>
   </section>
   <section class="demo night" id="demo" aria-labelledby="film-title">

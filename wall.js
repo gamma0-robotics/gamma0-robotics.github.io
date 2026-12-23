@@ -5,13 +5,11 @@
   const copy = document.querySelector('.hero-copy')
   const layer = document.querySelector('#wall')
   const atlas = document.querySelector('#atlas')
-  const freeze = document.querySelector('#freeze')
   const explore = document.querySelector('#explore')
   const trail = document.querySelector('#trails')
   const poster = new Image()
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  let paused = reduced.matches || !!navigator.connection?.saveData
-  let visible = true, expanded = false, animating = false, transitionTimer
+  let visible = false, expanded = false, animating = false, transitionTimer
   let frameHandle, shimmer, activeFrame = false
   const toggleIcon = (button,id) => button.querySelector('use').setAttribute('href','#'+id)
   const tiles = wallFrames.map((id,i)=>{
@@ -29,7 +27,6 @@
       el.querySelector('.tile-label span').textContent=title(id)
       el.setAttribute('aria-label',locale('Play ','播放')+title(id))
     })
-    freeze.setAttribute('aria-label',paused?locale('Play video wall','播放视频墙'):locale('Pause video wall','暂停视频墙'))
     explore.querySelector('span').textContent=expanded?locale('Close video wall','收起视频墙'):locale('Explore video wall','浏览视频墙')
   }
   document.addEventListener('language-change',localize)
@@ -124,12 +121,12 @@
     if(!document.querySelector('dialog[open]') && expanded && e.key==='Escape')expand(false)
   })
   function shift(x=0,y=0) {
-    const still=paused || reduced.matches || expanded || compact()
+    const still=reduced.matches || expanded || compact()
     layer.style.setProperty('--shift-x',(still?0:-x*12)+'px')
     layer.style.setProperty('--shift-y',(still?0:-y*8)+'px')
   }
   hero.addEventListener('pointermove',e=>{
-    if(e.pointerType==='mouse' && !paused)shift(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)
+    if(e.pointerType==='mouse')shift(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)
   },{passive:true})
   hero.addEventListener('pointerleave',()=>shift())
   // A field of luminous, slowly changing trajectories around the original product mark.
@@ -190,38 +187,44 @@
     if('requestVideoFrameCallback' in atlas)frameHandle=atlas.requestVideoFrameCallback(loop)
     else shimmer=setTimeout(()=>loop(performance.now()),56)
   }
-  function updatePlayback(){
-    const run=!paused && visible && !document.hidden && !document.querySelector('dialog[open]') && !hero.classList.contains('watching')
+  function syncFrames(){
+    const run=!atlas.paused
     hero.classList.toggle('paused',!run)
     if(run===animating)return
     animating=run
-    if(run){
-      if(!atlas.hasAttribute('src'))atlas.src='assets/video/wall.mp4'
-      atlas.play().catch(err=>{
-        if(err.name!=='AbortError'){paused=true;syncPause()}
-      })
-      loop(performance.now())
-    }else{
-      atlas.pause()
-      if(frameHandle)atlas.cancelVideoFrameCallback(frameHandle)
+    if(run)loop(performance.now())
+    else{
+      if(frameHandle!=null)atlas.cancelVideoFrameCallback(frameHandle)
       clearTimeout(shimmer)
     }
   }
-  function syncPause(){
-    toggleIcon(freeze,paused?'play':'pause')
-    localize();shift();updatePlayback()
+  function updatePlayback(){
+    const run=visible && !document.hidden && !document.querySelector('dialog[open]') && !hero.classList.contains('watching')
+    if(!run){atlas.pause();return}
+    if(!atlas.paused)return
+    if(!atlas.hasAttribute('src'))atlas.src='assets/video/wall.mp4'
+    atlas.play().catch(err=>{
+      // Some browsers still require a gesture for muted inline video.
+      if(err.name==='NotAllowedError'){
+        const once={capture:true,once:true}
+        document.addEventListener('click',updatePlayback,once)
+        document.addEventListener('keydown',updatePlayback,once)
+      }
+    })
   }
-  freeze.addEventListener('click',()=>{paused=!paused;syncPause()})
+  atlas.muted=true
+  atlas.addEventListener('playing',syncFrames)
+  atlas.addEventListener('pause',syncFrames)
   document.addEventListener('visibilitychange',updatePlayback)
   document.addEventListener('playback-change',updatePlayback)
-  reduced.addEventListener('change',()=>{paused=reduced.matches;syncPause()})
+  reduced.addEventListener('change',()=>shift())
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting
     updatePlayback()
   }).observe(hero)
   poster.onload=()=>{if(!activeFrame)drawFrame(poster)}
   poster.src='assets/posters/wall.webp'
+  localize()
   arrange()
   new ResizeObserver(arrange).observe(hero)
-  syncPause()
 })()
