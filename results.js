@@ -33,7 +33,7 @@
 
   function method(name){
     return name.replace('γ0','γ₀').replace('Ψ0','Ψ₀').replace('λ0','λ₀')
-      .replace('(Ours)',L('(Ours)','（本文）')).replace(/ \((?:single|multi)-task\)$/,'')
+      .replace(/ \((?:Ours|single-task|multi-task)\)$/,'')
   }
   function mount(root){
     const dataset=Number(root.dataset.paperTable)-1
