@@ -46,14 +46,13 @@
     })
     measure()
   }
-  document.querySelectorAll('.filters,.systems').forEach(follow)
+  document.querySelectorAll('.filters').forEach(follow)
 
   // Reveal once on first entry. Content stays visible if scripting is disabled.
   const appearing=new Set()
   function lift(el,delay=0){
     if(still()||!el.animate)return
-    // Keep method tabs stationary if a visitor chooses a system during entry.
-    const from=el.matches('.systems') ? {opacity:.05} : {opacity:.05,translate:'0 17px'}
+    const from={opacity:.05,translate:'0 17px'}
     const anim=el.animate([from,{opacity:1,translate:'0 0'}],
       {duration:640,delay,easing:'cubic-bezier(.17,.72,.2,1)',fill:'backwards'})
     appearing.add(anim)
@@ -72,7 +71,7 @@
       delay=Math.min(135,delay+45)
     }
   },{rootMargin:'0px 0px 28px 0px'})
-  const sections='.abstract-side,.abstract p,.method .eyebrow,#method-title,.systems,.system-panel,.explanation,.results-head,#summary,#experiments-title,#trials figure'
+  const sections='.abstract-side,.abstract p,.method .eyebrow,#method-title,#figure-trigger,.figure-info,.figure-notes,.results-head,#summary,#experiments-title,#trials figure'
   document.querySelectorAll(sections).forEach(el=>entering.observe(el))
   new MutationObserver(changes=>{
     for(const {addedNodes,removedNodes} of changes){

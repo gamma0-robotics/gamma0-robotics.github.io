@@ -407,59 +407,48 @@ for(const dialog of $$('dialog')){
 }
 
 
-// The process footage is a crop of the original visualizations, with one focus per system.
-const visual=$('#system-video')
-const systemPlay=$('#system-play')
-const systems=$$('[data-system]')
-let system=2
-let inView=false
-let systemPaused=reducedMotion.matches||!!navigator.connection?.saveData
-function syncSystem(){
-  const play=inView&&!systemPaused&&!activePlayer&&!document.hidden&&!document.querySelector('dialog[open]')
-  if(play){
-    if(!visual.hasAttribute('src'))visual.src='assets/video/system-'+system+'.mp4'
-    visual.play().catch(e=>{
-      if(e.name!=='AbortError'){systemPaused=true;syncSystem()}
-    })
-  }else visual.pause()
-  $('use',systemPlay).setAttribute('href',systemPaused?'#play':'#pause')
-  systemPlay.setAttribute('aria-label',systemPaused?locale('Play visualization','播放动画'):locale('Pause visualization','暂停动画'))
-}
-new IntersectionObserver(([entry])=>{
-  inView=entry.isIntersecting
-  syncSystem()
-},{threshold:.1}).observe(visual)
-systemPlay.onclick=()=>{systemPaused=!systemPaused;syncSystem()}
-document.addEventListener('visibilitychange',syncSystem)
-document.addEventListener('playback-change',syncSystem)
-reducedMotion.addEventListener('change',()=>{systemPaused=reducedMotion.matches;syncSystem()})
-systems.forEach(button=>button.onclick=()=>{
-  if(+button.dataset.system===system)return
-  system=+button.dataset.system
-  pressed(systems,button)
-  visual.pause()
-  visual.removeAttribute('src')
-  visual.setAttribute('aria-label','System '+system)
-  visual.poster='assets/posters/system-'+system+'.webp'
-  visual.load()
-  $$('[data-explanation]').forEach(p=>p.hidden=+p.dataset.explanation!==system)
-  syncSystem()
-})
+// One figure, rendered from the supplied PDF. Reuse its artwork in the zoom dialog.
 const diagram=$('#diagram')
 const zoom=$('#diagram-zoom')
-$('#figure-trigger').addEventListener('click',()=>{
-  diagram.showModal()
-  changePlayback()
-})
-zoom.onclick=e=>{
-  const pane=$('#pan'), box=zoom.getBoundingClientRect()
-  const x=e.detail?(e.clientX-box.left)/box.width:.5
-  const y=e.detail?(e.clientY-box.top)/box.height:.5
-  const large=zoom.classList.toggle('large')
-  zoom.setAttribute('aria-label',large?'Zoom out':'Zoom in')
+const pane=$('#pan')
+const figureTrigger=$('#figure-trigger')
+const methodImage=$('img',figureTrigger)
+function labelDiagram(){
+  figureTrigger.setAttribute('aria-label',locale('Enlarge Figure 2','放大图 2'))
+  methodImage.alt=locale('The world-action model, its directed attention mask and the three stages of training','世界动作模型、定向注意力掩码和三阶段训练流程')
+  $('.figure-tools a').setAttribute('aria-label',locale('Open Figure 2 as a PDF','打开图 2 的 PDF 原图'))
+  $('.close-dialog',diagram).setAttribute('aria-label',locale('Close','关闭'))
+  zoom.setAttribute('aria-label',zoom.classList.contains('large')?locale('Zoom out','缩小'):locale('Zoom in','放大'))
+}
+function sizeDiagram(large,x=.5,y=.5){
+  zoom.classList.toggle('large',large)
+  zoom.setAttribute('aria-label',large?locale('Zoom out','缩小'):locale('Zoom in','放大'))
   pane.scrollTo(x*zoom.offsetWidth-pane.clientWidth/2,y*zoom.offsetHeight-pane.clientHeight/2)
 }
-diagram.addEventListener('close',()=>{zoom.classList.remove('large');zoom.setAttribute('aria-label','Zoom in');changePlayback()})
+function openDiagram(e){
+  const rect=methodImage.getBoundingClientRect()
+  const pointed=e.currentTarget===figureTrigger && e.detail>0
+  const x=pointed?(e.clientX-rect.left)/rect.width:0
+  const y=pointed?(e.clientY-rect.top)/rect.height:0
+  zoom.replaceChildren(methodImage.cloneNode())
+  diagram.showModal()
+  sizeDiagram(innerWidth<=780,x,y)
+  changePlayback()
+}
+figureTrigger.addEventListener('click',openDiagram)
+$('#figure-expand').addEventListener('click',openDiagram)
+zoom.onclick=e=>{
+  const box=zoom.getBoundingClientRect()
+  const x=e.detail?(e.clientX-box.left)/box.width:.5
+  const y=e.detail?(e.clientY-box.top)/box.height:.5
+  sizeDiagram(!zoom.classList.contains('large'),x,y)
+}
+diagram.addEventListener('close',()=>{
+  zoom.classList.remove('large')
+  zoom.replaceChildren()
+  changePlayback()
+})
+labelDiagram()
 
 $('#language').addEventListener('click',()=>{
   zh=!zh
@@ -483,7 +472,7 @@ $('#language').addEventListener('click',()=>{
     const entries=events[categories[category][i][0]]
     $$('button',row).forEach((btn,n)=>btn.lastChild.textContent=' '+locale(...entries[n].slice(1)))
   })
-  syncSystem()
+  labelDiagram()
   document.dispatchEvent(new Event('language-change'))
 })
 renderTrials()
