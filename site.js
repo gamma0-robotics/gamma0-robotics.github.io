@@ -414,9 +414,8 @@ const pane=$('#pan')
 const figureTrigger=$('#figure-trigger')
 const methodImage=$('img',figureTrigger)
 function labelDiagram(){
-  figureTrigger.setAttribute('aria-label',locale('Enlarge Figure 2','放大图 2'))
+  figureTrigger.setAttribute('aria-label',locale('Zoom in on Figure 2','放大图 2'))
   methodImage.alt=locale('The world-action model, its directed attention mask and the three stages of training','世界动作模型、定向注意力掩码和三阶段训练流程')
-  $('.figure-tools a').setAttribute('aria-label',locale('Open Figure 2 as a PDF','打开图 2 的 PDF 原图'))
   $('.close-dialog',diagram).setAttribute('aria-label',locale('Close','关闭'))
   zoom.setAttribute('aria-label',zoom.classList.contains('large')?locale('Zoom out','缩小'):locale('Zoom in','放大'))
 }
@@ -427,7 +426,7 @@ function sizeDiagram(large,x=.5,y=.5){
 }
 function openDiagram(e){
   const rect=methodImage.getBoundingClientRect()
-  const pointed=e.currentTarget===figureTrigger && e.detail>0
+  const pointed=e.detail>0
   const x=pointed?(e.clientX-rect.left)/rect.width:0
   const y=pointed?(e.clientY-rect.top)/rect.height:0
   zoom.replaceChildren(methodImage.cloneNode())
@@ -436,7 +435,6 @@ function openDiagram(e){
   changePlayback()
 }
 figureTrigger.addEventListener('click',openDiagram)
-$('#figure-expand').addEventListener('click',openDiagram)
 zoom.onclick=e=>{
   const box=zoom.getBoundingClientRect()
   const x=e.detail?(e.clientX-box.left)/box.width:.5
