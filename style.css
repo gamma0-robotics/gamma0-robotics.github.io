@@ -482,8 +482,6 @@ footer .wrap{border-top:1px solid #ffffff26;display:flex;align-items:center;just
 .leaderboard small{font-size:.82em;margin-left:.12em;color:#6b637d}
 :is(#humanoidarena,#unitree-g1) thead button{padding-inline:12px}
 :is(#humanoidarena,#unitree-g1) thead button:after{right:1px}
-.method-type{display:inline-block;vertical-align:.08em;margin-left:.28em;padding:.22em .53em;
-  font-size:max(.74em,10.5px);font-weight:650;letter-spacing:.055em;line-height:1.2;background:#ebe6f6;color:#584672;border-radius:4px}
 .table-note{font-size:14px;color:#655e76;margin-top:19px}
 .legend{gap:22px;color:#473957;line-height:1.45;flex-wrap:wrap}
 .legend span:last-child{color:#716885;margin-left:auto}

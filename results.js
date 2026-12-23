@@ -120,13 +120,6 @@
         name.className='method-name'
         name.textContent=method(row[0])
         th.append(rank,name)
-        if(root.id==='humanoidarena' && row[0]==='RAX'){
-          const tag=document.createElement('span')
-          tag.className='method-type'
-          tag.lang='en'
-          tag.textContent='AGENT'
-          th.append(' ',tag)
-        }
         tr.append(th)
         for(const [index,begin] of positions){
           const cell=tr.insertCell()
