@@ -254,7 +254,7 @@ function attachPlayer(frame,video,duration,audio=false){
     changePlayback()
   }
   function switchEdition(src,poster,lang,label){
-    // Both V51 editions have identical duration and the four chapter cues line up.
+    // Both V51 editions have identical duration.
     // Remember a pending seek if the user switches languages before metadata arrives.
     const position=pending??video.currentTime
     const playing=!video.paused && !video.ended
@@ -287,14 +287,6 @@ const editionZH={src:'assets/video/Gamma_Demo_V51_1080p_Compact.mp4',poster:'ass
 const filmTitle=$('#film-title')
 const filmLabel=$('[data-zh]',filmTitle)
 const film=attachPlayer($('#film'),$('#film video'),332.32,true)
-const chapters=$$('.chapters button')
-chapters.forEach(el=>el.addEventListener('click',()=>{
-  film.seek(+el.dataset.time)
-  film.start()
-}))
-film.video.addEventListener('timeupdate',()=>{
-  pressed(chapters,chapters.filter(el=>+el.dataset.time<=film.video.currentTime).pop())
-})
 $('#watch').addEventListener('click',e=>{
   e.preventDefault()
   if(location.hash!=='#demo')history.pushState(null,'','#demo')

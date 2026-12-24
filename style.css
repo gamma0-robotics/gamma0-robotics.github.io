@@ -269,14 +269,6 @@ h2{font:550 clamp(40px,4.4vw,72px)/1.06 var(--display);letter-spacing:-.04em;tex
 @media(min-width:900px){
   .demo .wrap{max-width:clamp(860px,calc((100svh - 247px)*1.77778),1180px)}
 }
-.chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px auto 0}
-.chapters button{text-align:left;position:relative;cursor:pointer;border-top:2px solid #ffffff24;transition:border-color .3s,color .3s;
-  padding:16px 8px 14px 0;color:#a69fb6;font-size:clamp(15px,1.32vw,19px);letter-spacing:-.018em;font-weight:500}
-.chapters button[aria-pressed=true]{border-color:#bba0ff;color:white}
-.chapters button:hover{color:white;border-color:#e7daff}
-.chapters small,.moments small{font:450 13px/1.3 var(--font);font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.chapters small{display:block;margin-bottom:5px}
-.chapters button[aria-pressed=true] small{color:var(--violet)}
 .abstract{padding:clamp(64px,8vw,125px) 0;display:grid;grid-template-columns:1fr 3.35fr;gap:4%}
 .eyebrow{font:550 15px/1.5 var(--font);color:var(--violet)}
 .abstract h3{padding-top:5px}
@@ -301,7 +293,7 @@ h2{font:550 clamp(40px,4.4vw,72px)/1.06 var(--display);letter-spacing:-.04em;tex
 #trials.dense figcaption{font-size:clamp(16px,1.2vw,18px);letter-spacing:-.015em}
 .moments{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 17px}
 .moments button{color:#c7bed7;font-size:14px;padding:4px 0}
-.moments small{color:#bca0ff;font-size:12px;margin-right:1px}
+.moments small{color:#bca0ff;font:450 12px/1.3 var(--font);font-variant-numeric:tabular-nums;letter-spacing:.02em;margin-right:1px}
 .moments button:hover,.moments button:hover small{color:white}
 .player{position:relative;aspect-ratio:16/9;overflow:hidden;background:#100f16;isolation:isolate;border-radius:16px;container:player/inline-size}
 .film-frame{border-radius:24px;box-shadow:0 12px 120px #865cff15;aspect-ratio:16/9;overflow:hidden}
@@ -426,9 +418,6 @@ footer .wrap{border-top:1px solid #ffffff26;display:flex;align-items:center;just
   .wrap{width:90%}
   .film-frame,.player{border-radius:12px}
   .abstract{display:block}.abstract h3{margin-bottom:17px}
-  .chapters{gap:14px;margin-top:23px}
-  .chapters button{font-size:14px;padding:11px 0 0}
-  .chapters small{font-size:12px}
   #trials{gap:24px 16px}
   .filters{gap:19px;margin:26px 0}
   .filters button{font-size:15px}
@@ -440,7 +429,6 @@ footer .wrap{border-top:1px solid #ffffff26;display:flex;align-items:center;just
   h2{font-size:clamp(31px,7.65vw,44px);line-height:1.13;letter-spacing:-.048em}
   #trials{grid-template-columns:minmax(0,1fr);row-gap:34px}
   #trials figcaption{margin-top:11px}
-  .chapters{grid-template-columns:1fr 1fr;gap:20px 12px}
   .filters{gap:16px}
   .filters button{font-size:13.5px;padding-bottom:14px}
   .filters sup{font-size:10px;margin-left:2px}
