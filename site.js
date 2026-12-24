@@ -1,6 +1,10 @@
 'use strict'
 // A null URL shows the localized "coming soon" notice.
-const resources = {paper:null, github:'https://github.com/Gamma-Robot/Gamma-Zero'}
+const resources = {
+  paper:null,
+  github:'https://github.com/Gamma-Robot/Gamma-Zero',
+  huggingface:'https://huggingface.co/GammaRobotics/Gamma-Zero'
+}
 
 const $ = (s,root=document)=>root.querySelector(s)
 const $$ = (s,root=document)=>Array.from(root.querySelectorAll(s))
@@ -77,9 +81,12 @@ for(const el of $$('.resource')){
     continue
   }
   el.removeAttribute('aria-haspopup')
-  el.setAttribute('aria-label',kind==='paper'?'Paper, coming soon':'GitHub, coming soon')
+  el.setAttribute('role','button')
+  el.tabIndex=0
+  const name=el.textContent.trim()
+  el.setAttribute('aria-label',name+', coming soon')
   const announce=()=>{
-    const msg=kind==='paper'?locale('Paper coming soon','论文即将发布'):locale('GitHub repository coming soon','代码仓库即将开放')
+    const msg=locale(name+' coming soon',kind==='paper'?'论文即将发布':name+' 即将开放')
     $('#notice').textContent=msg
     $('#notice').classList.add('visible')
     clearTimeout(noticeTimeout)
