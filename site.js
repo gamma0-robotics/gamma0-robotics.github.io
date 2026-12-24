@@ -1,6 +1,6 @@
 'use strict'
-// Replace either null with an HTTPS URL when the resource is public.
-const resources = {paper:null, github:null}
+// A null URL shows the localized "coming soon" notice.
+const resources = {paper:null, github:'https://github.com/Gamma-Robot/Gamma-Zero'}
 
 const $ = (s,root=document)=>root.querySelector(s)
 const $$ = (s,root=document)=>Array.from(root.querySelectorAll(s))
