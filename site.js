@@ -261,7 +261,7 @@ function attachPlayer(frame,video,duration,audio=false){
     changePlayback()
   }
   function switchEdition(src,poster,lang,label){
-    // Both V51 editions have identical duration.
+    // Both V52 editions have identical duration.
     // Remember a pending seek if the user switches languages before metadata arrives.
     const position=pending??video.currentTime
     const playing=!video.paused && !video.ended
@@ -290,7 +290,7 @@ function attachPlayer(frame,video,duration,audio=false){
 }
 
 const editionEN={src:$('#film video').getAttribute('src'),poster:$('#film video').getAttribute('poster')}
-const editionZH={src:'assets/video/Gamma_Demo_V51_1080p_Compact.mp4',poster:'assets/posters/film.webp'}
+const editionZH={src:'assets/video/Gamma_Demo_V52_1080p_Compact.mp4',poster:'assets/posters/film-v52-zh.webp'}
 const filmTitle=$('#film-title')
 const filmLabel=$('[data-zh]',filmTitle)
 const film=attachPlayer($('#film'),$('#film video'),332.32,true)
