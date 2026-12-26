@@ -290,7 +290,7 @@ function attachPlayer(frame,video,duration,audio=false){
 }
 
 const editionEN={src:$('#film video').getAttribute('src'),poster:$('#film video').getAttribute('poster')}
-const editionZH={src:'assets/video/Gamma_Demo_V52_1080p_Compact.mp4',poster:'assets/posters/film-v52-zh.webp'}
+const editionZH={src:'assets/video/Gamma_Demo_V52_1080p_Compact.mp4?v=1.6.9',poster:'assets/posters/film-v52-zh.webp?v=1.6.9'}
 const filmTitle=$('#film-title')
 const filmLabel=$('[data-zh]',filmTitle)
 const film=attachPlayer($('#film'),$('#film video'),332.32,true)
@@ -414,7 +414,7 @@ const figureTrigger=$('#figure-trigger')
 const methodImage=$('img',figureTrigger)
 function labelDiagram(){
   figureTrigger.setAttribute('aria-label',locale('Zoom in on the model diagram','放大模型架构图'))
-  methodImage.alt=locale('The world-action model, its directed attention mask and the three stages of training','世界动作模型、定向注意力掩码和三阶段训练流程')
+  methodImage.alt=locale('The world-action model, its asymmetric attention mask and the three stages of training','世界动作模型、非对称注意力掩码和三阶段训练流程')
   $('.close-dialog',diagram).setAttribute('aria-label',locale('Close','关闭'))
   zoom.setAttribute('aria-label',zoom.classList.contains('large')?locale('Zoom out','缩小'):locale('Zoom in','放大'))
 }

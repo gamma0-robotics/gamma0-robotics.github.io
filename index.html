@@ -12,9 +12,9 @@
   <link rel="icon" href="assets/brand/gamma.svg?v=1.5.0" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/instrument-sans.woff2">
   <link rel="preload" as="image" href="assets/posters/wall.webp">
-  <link rel="stylesheet" href="style.css?v=1.6.5">
+  <link rel="stylesheet" href="style.css?v=1.6.9">
   <script src="wall-map.js" defer></script>
-  <script src="site.js?v=1.6.7" defer></script>
+  <script src="site.js?v=1.6.9" defer></script>
   <script src="results-data.js?v=1.6.6" defer></script>
   <script src="results.js?v=1.6.1" defer></script>
   <script src="wall.js?v=1.3.2" defer></script>
@@ -113,7 +113,7 @@
       <h2 id="film-title"><span data-zh=" 技术概览">Introducing </span><svg aria-hidden="true" viewBox="-10 -9 277 320"><use href="#gamma" fill="url(#pearl)"/></svg><span class="sr">γ₀</span></h2>
       <div class="film-stage">
         <div id="film" class="film-frame">
-          <video playsinline controls preload="none" poster="assets/posters/film-v52-en.webp" src="assets/video/Gamma_Demo_V52_EN.mp4" lang="en" aria-labelledby="film-title"></video>
+          <video playsinline controls preload="none" poster="assets/posters/film-v52-en.webp?v=1.6.9" src="assets/video/Gamma_Demo_V52_EN.mp4?v=1.6.9" lang="en" aria-labelledby="film-title"></video>
         </div>
       </div>
       <div class="abstract" id="abstract">
@@ -130,8 +130,8 @@
         </div>
         <div>
           <p data-zh="人形机器人在执行全身移动操作时，需要持续协调自身在环境中的移动方式与操作物体的方式。大规模采集全身动作示范的成本高昂，使得机器人在不同任务和环境中学习这种协调能力尤为困难。">Humanoid whole-body loco-manipulation requires continuous coordination between how a robot moves through its environment and how it interacts with objects. Learning such coordination across diverse tasks and environments remains challenging, particularly given the cost of collecting large-scale whole-body demonstrations.</p>
-          <p data-zh="本报告提出了 γ₀，一种由粗到细的世界动作模型，用于人形机器人的全身移动操作。我们观察到，不同的全身动作可以实现相同的手物交互。利用这种灵活性，我们可以从大规模人类第一视角示范中学习交互先验，并用这些先验指导全身运动生成。">In this report, we present γ₀, a coarse-to-fine world-action model for humanoid whole-body loco-manipulation. Our approach builds on the observation that the same hand–object interaction can be realized through different whole-body motions. This flexibility allows us to learn interaction priors from large-scale egocentric human demonstrations and use them to guide whole-body motion generation.</p>
-          <p data-zh="γ₀ 在三个抽象层级上运行。System&nbsp;2 联合预测未来的第一视角视频和交互轨迹。在这些交互预测的引导下，System&nbsp;1 生成实现预期交互所需的协调全身运动。System&nbsp;0 通过高频本体感知反馈，将生成的参考运动转换为机器人实际执行的底层电机指令。有向注意力掩码将两个生成系统耦合在同一去噪过程中，使不断更新的交互预测能够引导全身运动生成。">γ₀ operates at three levels of abstraction. System&nbsp;2 jointly predicts future egocentric video and interaction trajectories. Guided by these interaction predictions, System&nbsp;1 generates the coordinated whole-body motion required to realize the anticipated interactions. System&nbsp;0 translates the resulting motion references into low-level motor commands for physical execution through high-frequency proprioceptive feedback. A directed attention mask couples the two generative systems within a single denoising process, guiding whole-body motion generation through evolving interaction predictions.</p>
+          <p data-zh="本报告提出了 Gamma-Zero（γ₀），一种由粗到细的世界动作模型，用于人形机器人的全身移动操作。我们观察到，不同的全身动作可以实现相同的手物交互。利用这种灵活性，我们可以从大规模人类第一视角示范中学习交互先验，并用这些先验指导全身运动生成。">In this report, we present Gamma-Zero (γ₀), a coarse-to-fine world-action model for humanoid whole-body loco-manipulation. Our approach builds on the observation that the same hand–object interaction can be realized through different whole-body motions. This flexibility allows us to learn interaction priors from large-scale egocentric human demonstrations and use them to guide whole-body motion generation.</p>
+          <p data-zh="γ₀ 在三个抽象层级上运行。System&nbsp;2 联合预测未来的第一视角视频和交互轨迹，以表征高层意图。随后，System&nbsp;1 为人形机器人生成协调的全身运动，以实现预期的交互。System&nbsp;0 通过高频人形机器人全身控制器，将这些全身运动转换为底层电机指令。在同一次去噪过程中，以交互为中介的非对称注意力机制使 System&nbsp;1 只能通过 System&nbsp;2 不断变化的交互状态获取视觉上下文。">γ₀ operates at three levels of abstraction. System&nbsp;2 jointly predicts future egocentric video and interaction trajectories to indicate the high-level intent. Then System&nbsp;1 generates the coordinated whole-body motion for humanoid robots that realize the anticipated interactions. The whole-body motions are translated to low-level motor commands by System&nbsp;0 via a high-frequency whole-body humanoid controller. Within a single denoising process, interaction-mediated asymmetric attention gives System&nbsp;1 access to visual context only through the evolving interaction states of System&nbsp;2.</p>
           <p data-zh="我们使用超过 11,000 小时的第一视角操作示范训练 γ₀，这些示范的运动标注详略不一。在 LocoManiLab 和 HumanoidArena 上开展的广泛评测表明，γ₀ 在多种人形机器人移动操作任务中表现出竞争力，尤其是在需要持续协调移动与物体操作的任务中。在真机实验中，γ₀ 的表现优于所有参与评测的基线方法，展现了它在日常环境中连续进行多次交互时协调全身运动的能力。">We train γ₀ on over 11,000 hours of egocentric manipulation demonstrations with varying levels of motion annotation. Extensive evaluations on LocoManiLab and HumanoidArena demonstrate the competitive performance of γ₀ across diverse humanoid loco-manipulation tasks, particularly those requiring sustained coordination between locomotion and object manipulation. In real-world experiments on the physical robot, γ₀ outperforms all evaluated baselines, demonstrating its ability to coordinate whole-body movements across successive interactions in everyday environments.</p>
         </div>
       </div>
@@ -143,8 +143,8 @@
       <h2 id="method-title" data-zh="从手部交互到全身运动">From hand movements to whole-body motion</h2>
       <figure class="method-figure">
         <button id="figure-trigger" type="button" aria-haspopup="dialog" aria-controls="diagram" aria-label="Zoom in on the model diagram">
-          <img src="assets/figures/method_final.svg?v=fe759e14" loading="lazy" decoding="async" width="2700" height="1581"
-               alt="The world-action model, its directed attention mask and the three stages of training">
+          <img src="assets/figures/method_final.svg?v=59a4e66e" loading="lazy" decoding="async" width="2700" height="1581"
+               alt="The world-action model, its asymmetric attention mask and the three stages of training">
         </button>
         <figcaption>
           <div class="figure-info">
@@ -153,15 +153,15 @@
           <div class="figure-notes">
             <p>
               <b>(a)</b>
-              <span><strong data-zh="由粗到细的世界动作模型。">Coarse-to-fine world-action model.</strong><span data-zh="在同一次去噪过程中，System&nbsp;2 预测交互 "> Within a single denoising process, System&nbsp;2 anticipates the interaction </span><math><mi>A</mi></math><span data-zh=" 及其产生的视觉结果 "> and its visual consequences </span><math><msub><mi>V</mi><mi>f</mi></msub></math><span data-zh="，System&nbsp;1 则生成实现该交互所需的协调全身运动 ">, while System&nbsp;1 generates the coordinated whole-body motion </span><math><mi>M</mi></math><span data-zh="。System&nbsp;0 以 50&#8239;Hz 的频率跟踪生成的参考运动。"> required to realize the interaction. System&nbsp;0 tracks the resulting motion reference at 50&#8239;Hz.</span></span>
+              <span><span data-zh="System&nbsp;2 联合预测未来视频的潜在表示 ">System&nbsp;2 jointly predicts future video latents </span><math><msub><mi>V</mi><mi>f</mi></msub></math><span data-zh=" 和交互轨迹 "> and interaction trajectories </span><math><mi>A</mi></math><span data-zh="，引导 System&nbsp;1 生成全身运动 ">, guiding System&nbsp;1 to generate whole-body motion </span><math><mi>M</mi></math><span data-zh="，由 System&nbsp;0 跟踪执行。"> for System&nbsp;0 to track.</span></span>
             </p>
             <p>
               <b>(b)</b>
-              <span><strong data-zh="定向注意力掩码。">Directed attention mask.</strong><span data-zh="视频 token 和交互 token 之间的双向注意力使两项预测得以共同细化。全身运动 token 仅通过交互状态 "> Mutual attention between video and interaction tokens enables joint refinement of the two predictions. Whole-body motion tokens receive visual information exclusively through the interaction states </span><math><msub><mi mathvariant="normal">ℋ</mi><mi>A</mi></msub></math><span data-zh=" 接收视觉信息，使运动生成更专注于预期交互。">, encouraging motion generation to focus on the intended interaction.</span></span>
+              <span><span data-zh="双向注意力将 ">Mutual attention couples </span><math><msub><mi>V</mi><mi>f</mi></msub></math><span data-zh=" 与 "> and </span><math><mi>A</mi></math><span data-zh=" 耦合起来，视觉信息仅通过交互状态 ">, while visual information reaches System&nbsp;1 exclusively through the interaction states </span><math><msub><mi mathvariant="normal">ℋ</mi><mi>A</mi></msub></math><span data-zh=" 传递给 System&nbsp;1。不同颜色表示键和值所对应的 token 模态，灰色表示被屏蔽的位置。">. Colors indicate the modality of the key and value tokens, with gray denoting masked entries.</span></span>
             </p>
             <p>
               <b>(c)</b>
-              <span><strong data-zh="渐进式训练方案。">Progressive training recipe.</strong><span data-zh="γ₀ 从大规模人类第一视角示范中学习交互先验，在中期训练中逐步引入全身运动监督，并通过微调适配目标任务。"> Starting with interaction priors learned from large-scale egocentric human demonstrations, γ₀ progressively incorporates whole-body motion supervision during mid-training and adapts to target tasks through fine-tuning.</span></span>
+              <span><span data-zh="训练从第一视角操作示范的预训练开始，随后利用全身动作示范进行联合中期训练，最后针对具体任务进行微调。">Training progresses from egocentric manipulation pretraining to joint mid-training on whole-body demonstrations and task-specific fine-tuning.</span></span>
             </p>
           </div>
         </figcaption>
