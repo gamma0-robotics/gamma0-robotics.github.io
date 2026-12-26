@@ -314,12 +314,6 @@ h2{font:550 clamp(40px,4.4vw,72px)/1.06 var(--display);letter-spacing:-.04em;tex
   backdrop-filter:blur(18px);background:#1c132b4d;box-shadow:0 4px 36px #0b081227,inset 0 1px 10px #ffffff22;
   transition:background-color .27s,opacity .22s,transform .36s var(--ease)}
 .big-play svg{width:37%;height:37%;margin-left:4%}
-/* Keep the centred button clear of the film title on narrow screens. */
-#film .big-play{width:clamp(28px,9cqw,90px);height:clamp(28px,9cqw,90px)}
-#film .big-play:before{content:"";position:absolute;inset:-8px}
-/* Keep the URL above the control bar legible on the two posters. */
-#film:not(.retry):after{background:linear-gradient(transparent 82%,#07041085)}
-#film:not(.playing) .bar{background:linear-gradient(to top,#060511c0,transparent min(8cqw,78px))}
 .big-play:hover{background-color:#3a235aaa;transform:translate(-50%,-50%) scale(1.09)}
 .player.playing .big-play{opacity:0;transform:translate(-50%,-50%) scale(1.22);visibility:hidden}
 .bar{
@@ -407,6 +401,7 @@ dialog[open]{animation:enter .32s var(--ease)}
 .figure-notes p+p{margin-top:.87em}
 .figure-notes p:lang(zh-CN){letter-spacing:0;line-height:1.75}
 .figure-notes b{font-weight:670;color:#5e398c}
+.figure-notes strong{font-weight:690;color:var(--ink)}
 .figure-notes math{font:1.07em math;letter-spacing:normal;color:var(--ink)}
 .result-summary p{line-height:1.6;letter-spacing:-.01em;text-wrap:pretty}
 @media(max-width:900px){

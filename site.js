@@ -290,7 +290,7 @@ function attachPlayer(frame,video,duration,audio=false){
 }
 
 const editionEN={src:$('#film video').getAttribute('src'),poster:$('#film video').getAttribute('poster')}
-const editionZH={src:'assets/video/Gamma_Demo_V52_1080p_Compact.mp4?v=1.6.9',poster:'assets/posters/film-v52-zh.webp?v=1.6.9'}
+const editionZH={src:'assets/video/Gamma_Demo_V52_1080p_Compact.mp4?v=1.6.9',poster:'assets/posters/film-v52-zh.webp?v=1.6.10'}
 const filmTitle=$('#film-title')
 const filmLabel=$('[data-zh]',filmTitle)
 const film=attachPlayer($('#film'),$('#film video'),332.32,true)
