@@ -11,9 +11,9 @@
     const tasks=[success,progress]
     const overall=L('Overall','总体')
     if(dataset===0)return {
-      heading:L('γ₀ on 234 equally weighted tasks','γ₀ 在 234 项任务中的平均成功率'),
-      intro:L(`Success reached ${row[3]}% on seen tasks, ${row[6]}% on unseen tasks and ${row[9]}% in unseen scenes.`,`在已见任务、未见任务和未见场景中，γ₀ 的成功率分别为 ${row[3]}%、${row[6]}% 和 ${row[9]}%。`),
-      note:L('LocoManiLab with SONIC, without domain randomization. Each group separates atomic and compositional tasks. Each seen task had 20 trials and each held-out task had 10.','LocoManiLab 使用 SONIC，关闭域随机化。各组分别统计原子任务和组合任务。每个已见任务测试 20 次，其余任务各测试 10 次。'),
+      heading:L('γ₀ ranked second in average success rate across 234 tasks','γ₀ 在 234 项任务上的平均成功率排名第二'),
+      intro:L(`γ₀ achieved a success rate of ${row[3]}% on seen tasks, ${row[6]}% on unseen tasks and ${row[9]}% in unseen scenes.`,`γ₀ 在已见任务、未见任务和未见场景中的成功率分别为 ${row[3]}%、${row[6]}% 和 ${row[9]}%。`),
+      note:L('LocoManiLab evaluated 15 policies with SONIC and no domain randomization. The overall score weights all tasks equally. Each seen task had 20 trials and each held-out task had 10. The December 28, 2026 results use the best γ₀ checkpoint.','LocoManiLab 使用 SONIC 评测了 15 个策略，关闭域随机化。总分为所有任务成功率的算术平均值。每个已见任务测试 20 次，其余任务各测试 10 次。2026 年 12 月 28 日的榜单采用 γ₀ 最佳检查点的成绩。'),
       groups:[[overall,10],[L('Seen tasks','已见任务'),1,split],[L('Unseen tasks','未见任务'),4,split],[L('Unseen scenes','未见场景'),7,split]]
     }
     if(dataset===1)return {
