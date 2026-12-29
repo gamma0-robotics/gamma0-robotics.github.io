@@ -455,6 +455,9 @@ footer .wrap{border-top:1px solid #ffffff26;display:flex;align-items:center;just
 .benchmark{border-top:1px solid #d2cbdc;padding-top:clamp(27px,2.9vw,46px)}
 .benchmark+.benchmark{margin-top:clamp(49px,5.6vw,92px)}
 .benchmark h3{font:560 clamp(27px,2.5vw,40px)/1.14 var(--display);letter-spacing:-.036em}
+.benchmark h3 a{display:inline-flex;align-items:center;gap:.16em;vertical-align:top}
+.benchmark h3 a svg{width:.68em;height:.68em;color:var(--iris);transform:rotate(-45deg)}
+.benchmark h3 a:is(:hover,:focus-visible){color:var(--iris);text-decoration:underline .05em;text-underline-offset:.14em}
 .result-summary{display:flex;align-items:center;gap:clamp(26px,3.3vw,58px);margin-block:clamp(24px,2.1vw,34px) clamp(30px,2.7vw,46px)}
 .result-summary strong{display:block;flex:none;font:520 clamp(63px,6vw,92px)/1 var(--display);letter-spacing:-.046em;color:#723dcc}
 .result-summary strong span{font-size:.66em;margin-left:.06em}
