@@ -1,7 +1,7 @@
 'use strict'
 // A null URL shows the localized "coming soon" notice.
 const resources = {
-  paper:null,
+  paper:'https://arxiv.org/abs/2612.44265',
   github:'https://github.com/Gamma-Robot/Gamma-Zero',
   huggingface:'https://huggingface.co/GammaRobotics/Gamma-Zero'
 }
