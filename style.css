@@ -158,12 +158,6 @@ nav a[aria-current]:after{transform:scaleX(1)}
 .pill.watch:hover{background:white;box-shadow:0 0 32px #c29aff75}
 .watch svg{width:20px}
 .pill svg{stroke-width:1.65}
-#notice{
-  position:absolute;z-index:2;top:calc(100% + 12px);left:50%;white-space:nowrap;transform:translate(-50%,-5px);
-  font-size:14px;padding:9px 16px;border:1px solid #ffffff35;border-radius:10px;opacity:0;background:#191127f5;
-  transition:opacity .23s,transform .23s;
-}
-#notice.visible{opacity:1;transform:translate(-50%,0)}
 .hero-controls{position:absolute;bottom:clamp(25px,4.3svh,65px);left:var(--edge);right:var(--edge);pointer-events:none;color:#faf8ff}
 .hero-controls>*{pointer-events:auto}
 #explore{gap:10px;font-size:14px;font-weight:510;letter-spacing:-.01em;min-height:44px;transition:color .25s}

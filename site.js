@@ -1,11 +1,4 @@
 'use strict'
-// A null URL shows the localized "coming soon" notice.
-const resources = {
-  paper:'https://arxiv.org/abs/2612.44265',
-  github:'https://github.com/Gamma-Robot/Gamma-Zero',
-  huggingface:'https://huggingface.co/GammaRobotics/Gamma-Zero'
-}
-
 const $ = (s,root=document)=>root.querySelector(s)
 const $$ = (s,root=document)=>Array.from(root.querySelectorAll(s))
 const hero = $('#overview')
@@ -69,34 +62,6 @@ document.addEventListener('keydown',e=>{
     activePlayer.pause()
   }
 })
-let noticeTimeout
-for(const el of $$('.resource')){
-  const kind=el.dataset.resource
-  if(resources[kind]){
-    el.href=resources[kind]
-    el.target='_blank'
-    el.rel='noopener noreferrer'
-    el.removeAttribute('aria-haspopup')
-    el.removeAttribute('role')
-    continue
-  }
-  el.removeAttribute('aria-haspopup')
-  el.setAttribute('role','button')
-  el.tabIndex=0
-  const name=el.textContent.trim()
-  el.setAttribute('aria-label',name+', coming soon')
-  const announce=()=>{
-    const msg=locale(name+' coming soon',kind==='paper'?'论文即将发布':name+' 即将开放')
-    $('#notice').textContent=msg
-    $('#notice').classList.add('visible')
-    clearTimeout(noticeTimeout)
-    noticeTimeout=setTimeout(()=>$('#notice').classList.remove('visible'),2400)
-  }
-  el.addEventListener('click',announce)
-  el.addEventListener('keydown',e=>{
-    if(['Enter',' '].includes(e.key)){e.preventDefault();announce()}
-  })
-}
 function pressed(list,active){
   list.forEach(b=>b.setAttribute('aria-pressed',String(b===active)))
 }
@@ -463,7 +428,6 @@ $('#language').addEventListener('click',()=>{
   lang.textContent=locale('中文','EN')
   lang.lang=locale('zh-CN','en')
   $('#language').setAttribute('aria-label',locale('切换至中文','Switch to English'))
-  $('#notice').classList.remove('visible')
   $$('#trials figcaption').forEach((el,i)=>{el.textContent=trialName(categories[category][i][0])})
   $$('#trials .moments').forEach((row,i)=>{
     const entries=events[categories[category][i][0]]

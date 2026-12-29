@@ -4,17 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0d0819">
-  <meta property="og:title" content="γ0: A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation">
+  <title>Gamma-Zero (γ₀, Gamma0) – A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation</title>
+  <meta name="description" content="Gamma-Zero (Gamma0, γ₀) is a world-action model for humanoid loco-manipulation from Gamma Robotics and TeleAI. Explore the paper, code and Unitree G1 demos.">
+  <link rel="canonical" href="https://gamma0-robotics.github.io/">
+  <meta property="og:site_name" content="Gamma-Zero">
+  <meta property="og:title" content="Gamma-Zero (γ₀, Gamma0) – A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="Watch a humanoid robot coordinate walking and manipulation across 18 real-world demonstrations.">
-  <title>γ0: A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation</title>
-  <meta name="description" content="Watch γ0 coordinate walking, reaching and grasping on a Unitree G1. Experiments, model architecture and results from Gamma Robotics and TeleAI.">
+  <meta property="og:url" content="https://gamma0-robotics.github.io/">
+  <meta property="og:description" content="Watch Gamma-Zero coordinate walking and manipulation on a Unitree G1 across 18 real-world demonstrations. Read the paper and explore the code and model.">
+  <meta property="og:image" content="https://gamma0-robotics.github.io/assets/posters/film-v52-en.webp">
+  <meta property="og:image:alt" content="Gamma-Zero demonstration by Gamma Robotics and TeleAI">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "url": "https://gamma0-robotics.github.io/",
+    "name": "Gamma-Zero",
+    "alternateName": ["Gamma Zero", "Gamma0", "γ₀"],
+    "inLanguage": ["en", "zh-CN"],
+    "about": {
+      "@type": "ScholarlyArticle",
+      "name": "Gamma-Zero (γ₀): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation",
+      "url": "https://arxiv.org/abs/2612.44265",
+      "identifier": "arXiv:2612.44265"
+    },
+    "mentions": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Gamma-Zero",
+        "codeRepository": "https://github.com/Gamma-Robot/Gamma-Zero"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "Gamma-Zero model checkpoints",
+        "url": "https://huggingface.co/GammaRobotics/Gamma-Zero"
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="assets/brand/gamma.svg?v=1.5.0" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/instrument-sans.woff2">
   <link rel="preload" as="image" href="assets/posters/wall.webp">
-  <link rel="stylesheet" href="style.css?v=1.6.13">
+  <link rel="stylesheet" href="style.css?v=1.6.14">
   <script src="wall-map.js" defer></script>
-  <script src="site.js?v=1.6.12" defer></script>
+  <script src="site.js?v=1.6.14" defer></script>
   <script src="results-data.js?v=1.6.11" defer></script>
   <script src="results.js?v=1.6.11" defer></script>
   <script src="wall.js?v=1.3.2" defer></script>
@@ -68,7 +102,7 @@
     <div class="atmosphere"></div>
     <canvas id="trails" aria-hidden="true"></canvas>
     <div class="hero-copy">
-      <h1 id="hero-title" aria-label="γ0: A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation">
+      <h1 id="hero-title">
         <svg class="wordmark" viewBox="-10 -9 277 320" aria-hidden="true">
           <defs>
             <!-- Original γ₀ contour used in the V51 title sequence. -->
@@ -93,15 +127,14 @@
             <use href="#gamma" fill="none" stroke="white" transform="translate(1.8 -1.9)" stroke-width="1.5"/>
             <rect class="glint" x="-40%" width="180%" height="100%" fill="url(#glint)"/></g>
         </svg>
-        <span class="sr">γ0: </span><span class="line">A Coarse-to-Fine <span class="compound">World-Action</span> Model</span> <span class="line">for Humanoid <span class="compound">Loco-Manipulation</span></span>
+        <span class="sr">Gamma-Zero (γ₀): </span><span class="line">A Coarse-to-Fine <span class="compound">World-Action</span> Model</span> <span class="line">for Humanoid <span class="compound">Loco-Manipulation</span></span>
       </h1>
       <div class="primary-links">
         <a id="watch" class="pill watch" href="#demo"><svg><use href="#play"/></svg><span data-zh="观看演示">Watch demo</span></a>
-        <a class="pill resource" data-resource="paper"><svg aria-hidden="true"><use href="#file"/></svg><span data-zh="论文">Paper</span></a>
-        <a class="pill resource" data-resource="github"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
-        <a class="pill resource" data-resource="huggingface"><svg aria-hidden="true"><use href="#huggingface"/></svg>Hugging Face</a>
+        <a class="pill resource" data-resource="paper" href="https://arxiv.org/abs/2612.44265" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#file"/></svg><span data-zh="论文">Paper</span></a>
+        <a class="pill resource" data-resource="github" href="https://github.com/Gamma-Robot/Gamma-Zero" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+        <a class="pill resource" data-resource="huggingface" href="https://huggingface.co/GammaRobotics/Gamma-Zero" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#huggingface"/></svg>Hugging Face</a>
       </div>
-      <div id="notice" role="status"></div>
     </div>
     <div class="hero-controls">
       <button id="explore" aria-expanded="false" aria-controls="wall"><svg><use href="#grid"/></svg><span>Explore video wall</span></button>
