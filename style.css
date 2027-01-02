@@ -192,6 +192,11 @@ nav a[aria-current]:after{transform:scaleX(1)}
   .teleai-name small{font-size:11px}
   nav{font-size:13px}
 }
+@media(min-width:781px) and (max-width:880px){
+  #header{padding-inline:2vw;column-gap:14px}
+  #header .brands{right:0}
+  #header nav{gap:clamp(10px,8vw - 53px,2vw);letter-spacing:-.01em}
+}
 @media(max-width:780px){
   :root{--edge:5vw;--head:66px}
   #header.solid,#header.open{height:var(--head)}
@@ -201,6 +206,7 @@ nav a[aria-current]:after{transform:scaleX(1)}
   .brands{font-size:28px;gap:.535em}
   .brand-divider{height:21px}
   nav{display:none;position:fixed;inset:var(--head) 0 auto;padding:14px var(--edge) 26px;transform:none;
+    max-height:calc(100dvh - var(--head));overflow-y:auto;overscroll-behavior:contain;
     background:#100b1afc;box-shadow:0 24px 48px #08031355;font-size:17px}
   #header.open nav{display:block}
   nav a{min-height:50px;width:fit-content}
@@ -428,13 +434,17 @@ footer .wrap{border-top:1px solid #ffffff26;display:flex;align-items:center;just
   #trials{gap:24px 16px}
   .filters{gap:19px;margin:26px 0}
   .filters button{font-size:15px}
-  .contact{flex-direction:column;text-align:center;gap:24px}
+  .contact{flex-direction:column;text-align:center;gap:20px;padding-top:32px}
   .contact a{width:min(100%,245px)}
   .contact .eyebrow{margin:16px 0 4px;font-size:16px}
   .contact p:last-child{font-size:15px}
   footer .wrap{padding-block:40px}
   #viewer{width:min(96vw,calc((100dvh - 166px)*16/9))}
   .viewer-head{padding-inline:7px}
+}
+@media(min-width:540px) and (max-height:560px){
+  .contact{flex-direction:row;text-align:left;gap:5vw;padding-top:24px}
+  .contact a{width:clamp(140px,(100svh - 104px) * 7 / 11,280px)}
 }
 @media(max-width:620px){
   h2{font-size:clamp(31px,7.65vw,44px);line-height:1.13;letter-spacing:-.048em}
